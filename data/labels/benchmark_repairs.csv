@@ -1,0 +1,90 @@
+id,benchmark,col_index,header,error,correct_value,error_kind,note
+1,rt_bench,6,job_industry_category,argiculture,agriculture,typo,
+2,rt_bench,17,continent name,antartica,antarctica,typo,
+3,rt_bench,40,address1_line1,7765 sunsine drive,7765 sunshine drive,typo,
+4,rt_bench,45,dataqualitygrade,#ref!,,no_repair,
+5,rt_bench,96,job_title,data coordiator,data coordinator,typo,
+6,rt_bench,140,city,operations,,no_repair,value from another column
+7,rt_bench,140,city,co. glaway,co. galway,typo,
+8,rt_bench,158,province,province no.-3,,no_repair,incompatible value
+9,rt_bench,200,vluchtnr,-1,,no_repair,placeholder or missing value
+10,rt_bench,219,valor de mercado (em milhares)[6],"us$ este artigo ou seção pode conter informações desatualizadas. se sabe algo sobre o tema abordado, edite a página e inclua informações mais recentes, citando fontes fiáveis e independentes.231 089 000±",,no_repair,number embedded in a wiki notice
+11,rt_bench,227,fiscal year,fy definition needed,,no_repair,metadata
+12,rt_bench,256,manufacturername,impluse,impulse,typo,
+13,rt_bench,263,auto_model,forrestor,forester,typo,car model (Subaru)
+14,rt_bench,269,color,mauv,mauve,typo,
+15,rt_bench,286,debitorcity,s,,no_repair,placeholder or missing value
+16,rt_bench,310,region,prarie,prairie,typo,
+17,rt_bench,370,month name,febuary,february,typo,
+18,rt_bench,426,businesstype,ware house,warehouse,format,
+19,rt_bench,449,job_title,data coordiator,data coordinator,typo,
+20,rt_bench,463,customer display name,"willams, cindy","williams, cindy",typo,
+21,rt_bench,486,country,aus,australia,abbreviation,abbreviation of a value used in the column
+22,rt_bench,489,d7,9,,no_repair,placeholder or missing value
+23,rt_bench,522,native-country,?,,no_repair,placeholder or missing value
+24,rt_bench,529,state1,ma,massachusetts,abbreviation,state code in a column of full state names
+25,rt_bench,572,encuesta fecha envio,-,,no_repair,placeholder or missing value
+26,rt_bench,590,country,liechstein,liechtenstein,typo,
+27,rt_bench,603,mn,months,,no_repair,placeholder or missing value
+28,rt_bench,671,city,farimont,fairmont,typo,"Fairmont, MN"
+29,rt_bench,806,first name,llyod,lloyd,typo,
+30,rt_bench,812,service start,0,,no_repair,placeholder or missing value
+31,rt_bench,849,column5,"1308 corporate drive east, arlinton, tx 76006","1308 corporate drive east, arlington, tx 76006",typo,
+32,rt_bench,870,streettype,pedestrain,pedestrian,typo,
+33,rt_bench,881,productdetail,capuccino,cappuccino,typo,
+34,rt_bench,981,state (1790),conneticut,connecticut,typo,
+35,rt_bench,995,3_point_shooting_categories,avarge 3pt shooting game,average 3pt shooting game,typo,
+36,rt_bench,1056,surname,?????´??,,no_repair,encoding damage
+37,rt_bench,1106,provincia,saskachewan,saskatchewan,typo,
+38,rt_bench,1120,player_dismissed,-,,no_repair,placeholder or missing value
+39,rt_bench,1159,account,rubbish diposal,rubbish disposal,typo,
+40,rt_bench,1165,enddate,9999-12-31 00:00:00.000,,no_repair,sentinel date
+41,rt_bench,1169,product name,"enermax router, erganomic","enermax router, ergonomic",typo,
+42,st_bench,46,e,strenghtened belt,strengthened belt,typo,
+43,st_bench,69,r,-,,no_repair,placeholder or missing value
+44,st_bench,76,flag state,el salvado,el salvador,typo,
+45,st_bench,122,lcc,--,,no_repair,placeholder or missing value
+46,st_bench,155,gene name,-,,no_repair,placeholder or missing value
+47,st_bench,179,lcc,--,,no_repair,placeholder or missing value
+48,st_bench,236,language,portugese,portuguese,typo,
+49,st_bench,357,name,richard phiillps,richard phillips,typo,
+50,st_bench,389,b,housing susbsidy,housing subsidy,typo,
+51,st_bench,412,f,ngpnwg,,no_repair,
+52,st_bench,424,definition,temporally action to replace containment action till corrective action implemented,,no_repair,
+53,st_bench,436,ct1,0,,no_repair,placeholder or missing value
+54,st_bench,442,commbuys mbpo link,0,,no_repair,placeholder or missing value
+55,st_bench,469,job title,implimenter,implementer,typo,
+56,st_bench,472,c,"accidental falls, accidental drowing and submersion","accidental falls, accidental drowning and submersion",typo,
+57,st_bench,504,a,troop/group sponsorhips,troop/group sponsorships,typo,
+58,st_bench,514,k,-,,no_repair,placeholder or missing value
+59,st_bench,518,q,0,,no_repair,placeholder or missing value
+60,st_bench,524,nqf endorsement,witthdrawn,withdrawn,typo,
+61,st_bench,620,clean country,self-employed,,no_repair,value from another column
+62,st_bench,652,region,xoutlets,,no_repair,unclear what was intended
+63,st_bench,684,first name,syndey,sydney,typo,
+64,st_bench,686,bp,66240,,no_repair,
+65,st_bench,697,c204,?,,no_repair,placeholder or missing value
+66,st_bench,698,usually manages,acuatrial executives,actuarial executives,typo,
+67,st_bench,702,last inspection date,new facility,,no_repair,metadata
+68,st_bench,708,rs number,na,,no_repair,placeholder or missing value
+69,st_bench,749,line_desc,benficiary services,beneficiary services,typo,
+70,st_bench,762,e,faulty equipmnent is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,typo,
+71,st_bench,805,lunch,12.:30-13:30,12:30-13:30,format,
+72,st_bench,905,a,higher call nurisng center,higher call nursing center,typo,
+73,st_bench,928,column4,(reqired) account  code,(required) account  code,typo,
+74,st_bench,933,name of the company,maharasthra gujarat transport services,maharashtra gujarat transport services,typo,
+75,st_bench,942,address4,galwat,galway,typo,
+76,st_bench,976,state,germany,,no_repair,incompatible value
+77,st_bench,979,codist,280000,,no_repair,
+78,st_bench,1002,twitter page for tweet,__/status/799512626703323140,,no_repair,"truncated URL, user unknown"
+79,st_bench,1004,f,indonasia,indonesia,typo,
+80,st_bench,1020,erg section (drop down list),dashbord indicators,dashboard indicators,typo,
+81,st_bench,1028,b,0,,no_repair,placeholder or missing value
+82,st_bench,1061,email,x,,no_repair,placeholder or missing value
+83,st_bench,1061,email,neuveden,,no_repair,"Czech for ""not specified"""
+84,st_bench,1065,urls in tweet,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove http://ow.ly/t56ij,,no_repair,two URLs merged into one cell
+85,st_bench,1067,notes or comments,includes kindergarden,includes kindergarten,typo,
+86,st_bench,1079,grantee,caretet county,carteret county,typo,"Carteret County, NC"
+87,st_bench,1085,sub sector of assistance,distribution of hygeine items voucher,distribution of hygiene items voucher,typo,
+88,st_bench,1133,a,refridgerator,refrigerator,typo,
+89,st_bench,1171,a,higher call nurisng center,higher call nursing center,typo,
