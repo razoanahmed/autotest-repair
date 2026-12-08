@@ -1,0 +1,16 @@
+# Python 3.10, CPU only. Install torch first from the wheel for your platform:
+#   pip install torch==2.2.2
+torch==2.2.2
+transformers==4.40.2
+sentence-transformers==2.7.0
+pandas==1.5.3
+numpy==1.24.4
+scipy
+scikit-learn<1.6
+regex
+easydict
+validators==0.20.0
+dataprep==0.4.5
+pyfunctional
+tqdm
+rapidfuzz

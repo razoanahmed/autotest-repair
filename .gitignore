@@ -1,0 +1,7 @@
+.venv/
+.tmp/
+models/
+autotest_original/
+__pycache__/
+*.pyc
+.DS_Store
