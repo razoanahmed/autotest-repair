@@ -1,90 +1,90 @@
-id,benchmark,col_index,header,error,correct_value,error_kind,note,flagged_by_autotest,n_domain_sdcs,sdc_types,sdc_repair,sdc_repair_strict,dictionary,nearest_in_column,sdc_repair_info
-1,rt_bench,6,job_industry_category,argiculture,agriculture,typo,,True,1,embed,agriculture,agriculture,agriculture,health,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-2,rt_bench,17,continent name,antartica,antarctica,typo,,False,28,"embed,sbert",antarctica,,antarctica,africa,"dictionary, 1 edit(s), accepted by 28 SDC(s)"
-3,rt_bench,40,address1_line1,7765 sunsine drive,7765 sunshine drive,typo,,False,0,,,,7765 sunshine drive,7723 firestone drive,no SDC covers this column
-4,rt_bench,45,dataqualitygrade,#ref!,,no_repair,,False,0,,,,#red!,f,no SDC covers this column
-5,rt_bench,96,job_title,data coordiator,data coordinator,typo,,False,1,sbert,data coordinator,data coordinator,data coordinator,account coordinator,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-6,rt_bench,140,city,operations,,no_repair,value from another column,False,0,,,,,ireland,no SDC covers this column
-7,rt_bench,140,city,co. glaway,co. galway,typo,,False,0,,,,co. galway,co. galway,no SDC covers this column
-8,rt_bench,158,province,province no.-3,,no_repair,incompatible value,False,2,embed,,,,hong kong,no candidate satisfies the SDC
-9,rt_bench,200,vluchtnr,-1,,no_repair,placeholder or missing value,True,8,pattern,,,,ns001,no candidate satisfies the SDC
-10,rt_bench,219,valor de mercado (em milhares)[6],"us$ este artigo ou seção pode conter informações desatualizadas. se sabe algo sobre o tema abordado, edite a página e inclua informações mais recentes, citando fontes fiáveis e independentes.231 089 000±",,no_repair,number embedded in a wiki notice,False,0,,,,,us$ 123 085 000,no SDC covers this column
-11,rt_bench,227,fiscal year,fy definition needed,,no_repair,metadata,True,5,pattern,,,,fy10,no candidate satisfies the SDC
-12,rt_bench,256,manufacturername,impluse,impulse,typo,,False,1,sbert,impulse,impulse,impulse,apple,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-13,rt_bench,263,auto_model,forrestor,forester,typo,car model (Subaru),False,0,,,,forrester,fusion,no SDC covers this column
-14,rt_bench,269,color,mauv,mauve,typo,,True,1,embed,maui,maui,maui,blue,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-15,rt_bench,286,debitorcity,s,,no_repair,placeholder or missing value,False,31,"embed,sbert",,,,vienna,no candidate satisfies the SDC
-16,rt_bench,310,region,prarie,prairie,typo,,True,1,embed,prairie,prairie,prairie,ontario,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-17,rt_bench,370,month name,febuary,february,typo,,True,5,embed,february,february,february,january,"dictionary, 1 edit(s), accepted by 5 SDC(s)"
-18,rt_bench,426,businesstype,ware house,warehouse,format,,False,5,doduo,warehouse,warehouse,warehouse,warehouse,"column, 1 edit(s), accepted by 5 SDC(s)"
-19,rt_bench,449,job_title,data coordiator,data coordinator,typo,,False,1,sbert,data coordinator,data coordinator,data coordinator,account coordinator,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-20,rt_bench,463,customer display name,"willams, cindy","williams, cindy",typo,,False,0,,,,"williams, cindy","weeks, matt",no SDC covers this column
-21,rt_bench,486,country,aus,australia,abbreviation,abbreviation of a value used in the column,False,29,"doduo,embed,sbert",us,,as,russia,"dictionary, 1 edit(s), accepted by 29 SDC(s)"
-22,rt_bench,489,d7,9,,no_repair,placeholder or missing value,False,0,,,,,"less than $20,000",no SDC covers this column
-23,rt_bench,522,native-country,?,,no_repair,placeholder or missing value,False,18,"embed,sbert",,,,iran,no candidate satisfies the SDC
-24,rt_bench,529,state1,ma,massachusetts,abbreviation,state code in a column of full state names,False,66,"doduo,embed,sbert",mo,,mo,mo,"column, 1 edit(s), accepted by 66 SDC(s)"
-25,rt_bench,572,encuesta fecha envio,-,,no_repair,placeholder or missing value,True,8,pyfunc,,,,15/08/2019 15:43,no candidate satisfies the SDC
-26,rt_bench,590,country,liechstein,liechtenstein,typo,,True,3,"embed,sbert",pechstein,liechtenstein,pechstein,austria,"dictionary, 2 edit(s), accepted by 3 SDC(s)"
-27,rt_bench,603,mn,months,,no_repair,placeholder or missing value,True,4,pattern,,,,6 months,no candidate satisfies the SDC
-28,rt_bench,671,city,farimont,fairmont,typo,"Fairmont, MN",False,7,"embed,sbert",fairmont,fremont,fairmont,faribault,"dictionary, 1 edit(s), accepted by 7 SDC(s)"
-29,rt_bench,806,first name,llyod,lloyd,typo,,True,2,embed,lloyd,lloyd,lloyd,lloyd,"column, 1 edit(s), accepted by 2 SDC(s)"
-30,rt_bench,812,service start,0,,no_repair,placeholder or missing value,False,4,"embed,sbert",,,,ene,no candidate satisfies the SDC
-31,rt_bench,849,column5,"1308 corporate drive east, arlinton, tx 76006","1308 corporate drive east, arlington, tx 76006",typo,,False,0,,,,"1308 corporate drive east, arlington, tx 76006","15200 crown at lone oak, edmond ok 73013",no SDC covers this column
-32,rt_bench,870,streettype,pedestrain,pedestrian,typo,,False,0,,,,pedestrian,street,no SDC covers this column
-33,rt_bench,881,productdetail,capuccino,cappuccino,typo,,False,3,embed,cappuccino,,cappuccino,cookies,"dictionary, 1 edit(s), accepted by 3 SDC(s)"
-34,rt_bench,981,state (1790),conneticut,connecticut,typo,,True,4,doduo,connecticut,connecticut,connecticut,kentucky,"dictionary, 1 edit(s), accepted by 4 SDC(s)"
-35,rt_bench,995,3_point_shooting_categories,avarge 3pt shooting game,average 3pt shooting game,typo,,False,0,,,,large 3pt shooting game,bad 3pt shooting game,no SDC covers this column
-36,rt_bench,1056,surname,?????´??,,no_repair,encoding damage,False,0,,,,,kim,no SDC covers this column
-37,rt_bench,1106,provincia,saskachewan,saskatchewan,typo,,False,7,"embed,sbert",saskatchewan,,saskatchewan,manitoba,"dictionary, 1 edit(s), accepted by 7 SDC(s)"
-38,rt_bench,1120,player_dismissed,-,,no_repair,placeholder or missing value,False,0,,,,,b lee,no SDC covers this column
-39,rt_bench,1159,account,rubbish diposal,rubbish disposal,typo,,False,0,,,,rubbish disposal,travel - national,no SDC covers this column
-40,rt_bench,1165,enddate,9999-12-31 00:00:00.000,,no_repair,sentinel date,False,10,"pattern,pyfunc",,,,2021-12-09 00:00:00.000,no candidate satisfies the SDC
-41,rt_bench,1169,product name,"enermax router, erganomic","enermax router, ergonomic",typo,,False,0,,,,"enema route, ergonomic","enermax mouse, usb",no SDC covers this column
-42,st_bench,46,e,strenghtened belt,strengthened belt,typo,,False,2,"embed,sbert",strengthened felt,strengthened felt,strengthened best,reinforced bolt,"dictionary, 2 edit(s), accepted by 2 SDC(s)"
-43,st_bench,69,r,-,,no_repair,placeholder or missing value,True,3,"pattern,pyfunc",,,,4.08783960292581e-2,no candidate satisfies the SDC
-44,st_bench,76,flag state,el salvado,el salvador,typo,,False,8,"embed,sbert",el salvador,el salvador,el salvador,curacao,"dictionary, 1 edit(s), accepted by 8 SDC(s)"
-45,st_bench,122,lcc,--,,no_repair,placeholder or missing value,True,1,pattern,,,,2c,no candidate satisfies the SDC
-46,st_bench,155,gene name,-,,no_repair,placeholder or missing value,True,7,pattern,,,,yro2,no candidate satisfies the SDC
-47,st_bench,179,lcc,--,,no_repair,placeholder or missing value,True,1,pattern,,,,2c,no candidate satisfies the SDC
-48,st_bench,236,language,portugese,portuguese,typo,,False,0,,,,portuguese,english,no SDC covers this column
-49,st_bench,357,name,richard phiillps,richard phillips,typo,,False,1,sbert,richard philips,richard philips,richard phillips,richard flockhart,"dictionary, 2 edit(s), accepted by 1 SDC(s)"
-50,st_bench,389,b,housing susbsidy,housing subsidy,typo,,False,0,,,,housing subsidy,overtime,no SDC covers this column
-51,st_bench,412,f,ngpnwg,,no_repair,,True,7,pattern,,,ngong,ngp05162,no candidate satisfies the SDC
-52,st_bench,424,definition,temporally action to replace containment action till corrective action implemented,,no_repair,,False,0,,,,temporary action to replaced containment action will corrective action implemented,action to contain non-conformance (usually sorting) till countermeasure or corrective action implemented,no SDC covers this column
-53,st_bench,436,ct1,0,,no_repair,placeholder or missing value,False,0,,,,,event,no SDC covers this column
-54,st_bench,442,commbuys mbpo link,0,,no_repair,placeholder or missing value,False,0,,,,,po-17-1080-osd03-osd03-10332,no SDC covers this column
-55,st_bench,469,job title,implimenter,implementer,typo,,False,0,,,,implemented,director,no SDC covers this column
-56,st_bench,472,c,"accidental falls, accidental drowing and submersion","accidental falls, accidental drowning and submersion",typo,,False,0,,,,"accidental falls, accidental growing and subversion",accidental cause by fire,no SDC covers this column
-57,st_bench,504,a,troop/group sponsorhips,troop/group sponsorships,typo,,False,0,,,,troops/group sponsorships,troop dues,no SDC covers this column
-58,st_bench,514,k,-,,no_repair,placeholder or missing value,True,3,"pattern,pyfunc",,,,4.70572462220595e-2,no candidate satisfies the SDC
-59,st_bench,518,q,0,,no_repair,placeholder or missing value,False,0,,,,,hyp,no SDC covers this column
-60,st_bench,524,nqf endorsement,witthdrawn,withdrawn,typo,,False,0,,,,withdrawn,endorsed,no SDC covers this column
-61,st_bench,620,clean country,self-employed,,no_repair,value from another column,True,3,"embed,sbert",,,,singapore,no candidate satisfies the SDC
-62,st_bench,652,region,xoutlets,,no_repair,unclear what was intended,True,2,embed,outlets,outlet,outlets,other,"dictionary, 1 edit(s), accepted by 2 SDC(s)"
-63,st_bench,684,first name,syndey,sydney,typo,,False,2,"embed,sbert",sydney,,sydney,sandy,"dictionary, 1 edit(s), accepted by 2 SDC(s)"
-64,st_bench,686,bp,66240,,no_repair,,True,2,pattern,,,,bp 210,no candidate satisfies the SDC
-65,st_bench,697,c204,?,,no_repair,placeholder or missing value,False,0,,,,,3.67697e-4,no SDC covers this column
-66,st_bench,698,usually manages,acuatrial executives,actuarial executives,typo,,False,1,sbert,actuarial executives,actuarial executives,actuarial executives,chartering executive,"dictionary, 2 edit(s), accepted by 1 SDC(s)"
-67,st_bench,702,last inspection date,new facility,,no_repair,metadata,True,7,pyfunc,,,,12/3/2020,no candidate satisfies the SDC
-68,st_bench,708,rs number,na,,no_repair,placeholder or missing value,True,5,pattern,,,,rs28940569,no candidate satisfies the SDC
-69,st_bench,749,line_desc,benficiary services,beneficiary services,typo,,False,0,,,,beneficiary services,beneficiary services,no SDC covers this column
-70,st_bench,762,e,faulty equipmnent is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,typo,,False,1,doduo,faulty equipment is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,none identified at this stage,"dictionary, 1 edit(s), accepted by 1 SDC(s)"
-71,st_bench,805,lunch,12.:30-13:30,12:30-13:30,format,,False,3,pyfunc,12:30-13:30,12:30-13:30,12:30-13:30,12:30-13:30,"column, 1 edit(s), accepted by 3 SDC(s)"
-72,st_bench,905,a,higher call nurisng center,higher call nursing center,typo,,False,0,,,,higher all nursing center,harrah nursing center,no SDC covers this column
-73,st_bench,928,column4,(reqired) account  code,(required) account  code,typo,,False,0,,,,(required) account  code,debit,no SDC covers this column
-74,st_bench,933,name of the company,maharasthra gujarat transport services,maharashtra gujarat transport services,typo,,False,0,,,,maharashtra gujarat transport services,maharashtra gujarat transport services,no SDC covers this column
-75,st_bench,942,address4,galwat,galway,typo,,False,0,,,,galway,galway,no SDC covers this column
-76,st_bench,976,state,germany,,no_repair,incompatible value,False,12,"doduo,embed,sbert",,,,ga,no candidate satisfies the SDC
-77,st_bench,979,codist,280000,,no_repair,,True,3,pattern,,,,28i001,no candidate satisfies the SDC
-78,st_bench,1002,twitter page for tweet,__/status/799512626703323140,,no_repair,"truncated URL, user unknown",True,4,pyfunc,,,__/states/799512626703323140,/status/801102546748194816,no candidate satisfies the SDC
-79,st_bench,1004,f,indonasia,indonesia,typo,,False,25,"doduo,embed,sbert",indonesia,indonesia,indonesia,malaysia,"dictionary, 1 edit(s), accepted by 25 SDC(s)"
-80,st_bench,1020,erg section (drop down list),dashbord indicators,dashboard indicators,typo,,False,0,,,,dashboard indicators,decarbonisation,no SDC covers this column
-81,st_bench,1028,b,0,,no_repair,placeholder or missing value,False,3,embed,,,,jay,no candidate satisfies the SDC
-82,st_bench,1061,email,x,,no_repair,placeholder or missing value,False,0,,,,@,@,no SDC covers this column
-83,st_bench,1061,email,neuveden,,no_repair,"Czech for ""not specified""",False,0,,,,nuveen,nemá,no SDC covers this column
-84,st_bench,1065,urls in tweet,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove http://ow.ly/t56ij,,no_repair,two URLs merged into one cell,False,9,"pyfunc,validator",,,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove,no candidate satisfies the SDC
-85,st_bench,1067,notes or comments,includes kindergarden,includes kindergarten,typo,,False,0,,,,includes kindergarten,neoc sitrep #39:,no SDC covers this column
-86,st_bench,1079,grantee,caretet county,carteret county,typo,"Carteret County, NC",False,0,,,,career county,harnett county,no SDC covers this column
-87,st_bench,1085,sub sector of assistance,distribution of hygeine items voucher,distribution of hygiene items voucher,typo,,False,0,,,,distribution of hygiene items voucher,distribution of hygiene kits,no SDC covers this column
-88,st_bench,1133,a,refridgerator,refrigerator,typo,,False,0,,,,refrigerator,projectors,no SDC covers this column
-89,st_bench,1171,a,higher call nurisng center,higher call nursing center,typo,,False,0,,,,higher all nursing center,harrah nursing center,no SDC covers this column
+id,benchmark,col_index,header,error,correct_value,error_kind,note,flagged_by_autotest,n_domain_sdcs,sdc_types,sdc_repair,sdc_repair_strict,dictionary,nearest_in_column,sdc_repair_info,hybrid
+1,rt_bench,6,job_industry_category,argiculture,agriculture,typo,,True,1,embed,agriculture,agriculture,agriculture,health,"dictionary, 1 edit(s), accepted by 1 SDC(s)",agriculture
+2,rt_bench,17,continent name,antartica,antarctica,typo,,False,28,"embed,sbert",antarctica,,antarctica,africa,"dictionary, 1 edit(s), accepted by 28 SDC(s)",antarctica
+3,rt_bench,40,address1_line1,7765 sunsine drive,7765 sunshine drive,typo,,False,0,,,,7765 sunshine drive,7723 firestone drive,no SDC covers this column,7765 sunshine drive
+4,rt_bench,45,dataqualitygrade,#ref!,,no_repair,,False,0,,,,#red!,f,no SDC covers this column,#red!
+5,rt_bench,96,job_title,data coordiator,data coordinator,typo,,False,1,sbert,data coordinator,data coordinator,data coordinator,account coordinator,"dictionary, 1 edit(s), accepted by 1 SDC(s)",data coordinator
+6,rt_bench,140,city,operations,,no_repair,value from another column,False,0,,,,,ireland,no SDC covers this column,
+7,rt_bench,140,city,co. glaway,co. galway,typo,,False,0,,,,co. galway,co. galway,no SDC covers this column,co. galway
+8,rt_bench,158,province,province no.-3,,no_repair,incompatible value,False,2,embed,,,,hong kong,value is inside the SDC domain,
+9,rt_bench,200,vluchtnr,-1,,no_repair,placeholder or missing value,True,8,pattern,,,,ns001,no candidate satisfies the SDC,
+10,rt_bench,219,valor de mercado (em milhares)[6],"us$ este artigo ou seção pode conter informações desatualizadas. se sabe algo sobre o tema abordado, edite a página e inclua informações mais recentes, citando fontes fiáveis e independentes.231 089 000±",,no_repair,number embedded in a wiki notice,False,0,,,,,us$ 123 085 000,no SDC covers this column,
+11,rt_bench,227,fiscal year,fy definition needed,,no_repair,metadata,True,5,pattern,,,,fy10,no candidate satisfies the SDC,
+12,rt_bench,256,manufacturername,impluse,impulse,typo,,False,1,sbert,impulse,impulse,impulse,apple,"dictionary, 1 edit(s), accepted by 1 SDC(s)",impulse
+13,rt_bench,263,auto_model,forrestor,forester,typo,car model (Subaru),False,0,,,,forrester,fusion,no SDC covers this column,forrester
+14,rt_bench,269,color,mauv,mauve,typo,,True,1,embed,maui,maui,maui,blue,"dictionary, 1 edit(s), accepted by 1 SDC(s)",maui
+15,rt_bench,286,debitorcity,s,,no_repair,placeholder or missing value,False,31,"embed,sbert",,,,vienna,value is inside the SDC domain,
+16,rt_bench,310,region,prarie,prairie,typo,,True,1,embed,prairie,prairie,prairie,ontario,"dictionary, 1 edit(s), accepted by 1 SDC(s)",prairie
+17,rt_bench,370,month name,febuary,february,typo,,True,5,embed,february,february,february,january,"dictionary, 1 edit(s), accepted by 5 SDC(s)",february
+18,rt_bench,426,businesstype,ware house,warehouse,format,,False,5,doduo,warehouse,warehouse,warehouse,warehouse,"column, 1 edit(s), accepted by 5 SDC(s)",warehouse
+19,rt_bench,449,job_title,data coordiator,data coordinator,typo,,False,1,sbert,data coordinator,data coordinator,data coordinator,account coordinator,"dictionary, 1 edit(s), accepted by 1 SDC(s)",data coordinator
+20,rt_bench,463,customer display name,"willams, cindy","williams, cindy",typo,,False,0,,,,"williams, cindy","weeks, matt",no SDC covers this column,"williams, cindy"
+21,rt_bench,486,country,aus,australia,abbreviation,abbreviation of a value used in the column,False,29,"doduo,embed,sbert",us,,as,russia,"dictionary, 1 edit(s), accepted by 29 SDC(s)",us
+22,rt_bench,489,d7,9,,no_repair,placeholder or missing value,False,0,,,,,"less than $20,000",no SDC covers this column,
+23,rt_bench,522,native-country,?,,no_repair,placeholder or missing value,False,18,"embed,sbert",,,,iran,value is inside the SDC domain,
+24,rt_bench,529,state1,ma,massachusetts,abbreviation,state code in a column of full state names,False,66,"doduo,embed,sbert",,,,mo,value is inside the SDC domain,
+25,rt_bench,572,encuesta fecha envio,-,,no_repair,placeholder or missing value,True,8,pyfunc,,,,15/08/2019 15:43,no candidate satisfies the SDC,
+26,rt_bench,590,country,liechstein,liechtenstein,typo,,True,3,"embed,sbert",pechstein,liechtenstein,pechstein,austria,"dictionary, 2 edit(s), accepted by 3 SDC(s)",pechstein
+27,rt_bench,603,mn,months,,no_repair,placeholder or missing value,True,4,pattern,,,,6 months,no candidate satisfies the SDC,
+28,rt_bench,671,city,farimont,fairmont,typo,"Fairmont, MN",False,7,"embed,sbert",fairmont,fremont,fairmont,faribault,"dictionary, 1 edit(s), accepted by 7 SDC(s)",fairmont
+29,rt_bench,806,first name,llyod,lloyd,typo,,True,2,embed,lloyd,lloyd,lloyd,lloyd,"column, 1 edit(s), accepted by 2 SDC(s)",lloyd
+30,rt_bench,812,service start,0,,no_repair,placeholder or missing value,False,4,"embed,sbert",,,,ene,value is inside the SDC domain,
+31,rt_bench,849,column5,"1308 corporate drive east, arlinton, tx 76006","1308 corporate drive east, arlington, tx 76006",typo,,False,0,,,,"1308 corporate drive east, arlington, tx 76006","15200 crown at lone oak, edmond ok 73013",no SDC covers this column,"1308 corporate drive east, arlington, tx 76006"
+32,rt_bench,870,streettype,pedestrain,pedestrian,typo,,False,0,,,,pedestrian,street,no SDC covers this column,pedestrian
+33,rt_bench,881,productdetail,capuccino,cappuccino,typo,,False,3,embed,cappuccino,,cappuccino,cookies,"dictionary, 1 edit(s), accepted by 3 SDC(s)",cappuccino
+34,rt_bench,981,state (1790),conneticut,connecticut,typo,,True,4,doduo,connecticut,connecticut,connecticut,kentucky,"dictionary, 1 edit(s), accepted by 4 SDC(s)",connecticut
+35,rt_bench,995,3_point_shooting_categories,avarge 3pt shooting game,average 3pt shooting game,typo,,False,0,,,,large 3pt shooting game,bad 3pt shooting game,no SDC covers this column,large 3pt shooting game
+36,rt_bench,1056,surname,?????´??,,no_repair,encoding damage,False,0,,,,,kim,no SDC covers this column,
+37,rt_bench,1106,provincia,saskachewan,saskatchewan,typo,,False,7,"embed,sbert",saskatchewan,,saskatchewan,manitoba,"dictionary, 1 edit(s), accepted by 7 SDC(s)",saskatchewan
+38,rt_bench,1120,player_dismissed,-,,no_repair,placeholder or missing value,False,0,,,,,b lee,no SDC covers this column,
+39,rt_bench,1159,account,rubbish diposal,rubbish disposal,typo,,False,0,,,,rubbish disposal,travel - national,no SDC covers this column,rubbish disposal
+40,rt_bench,1165,enddate,9999-12-31 00:00:00.000,,no_repair,sentinel date,False,10,"pattern,pyfunc",,,,2021-12-09 00:00:00.000,value is inside the SDC domain,
+41,rt_bench,1169,product name,"enermax router, erganomic","enermax router, ergonomic",typo,,False,0,,,,"enema route, ergonomic","enermax mouse, usb",no SDC covers this column,"enema route, ergonomic"
+42,st_bench,46,e,strenghtened belt,strengthened belt,typo,,False,2,"embed,sbert",strengthened felt,strengthened felt,strengthened best,reinforced bolt,"dictionary, 2 edit(s), accepted by 2 SDC(s)",strengthened felt
+43,st_bench,69,r,-,,no_repair,placeholder or missing value,True,3,"pattern,pyfunc",,,,4.08783960292581e-2,no candidate satisfies the SDC,
+44,st_bench,76,flag state,el salvado,el salvador,typo,,False,8,"embed,sbert",el salvador,el salvador,el salvador,curacao,"dictionary, 1 edit(s), accepted by 8 SDC(s)",el salvador
+45,st_bench,122,lcc,--,,no_repair,placeholder or missing value,True,1,pattern,,,,2c,no candidate satisfies the SDC,
+46,st_bench,155,gene name,-,,no_repair,placeholder or missing value,True,7,pattern,,,,yro2,no candidate satisfies the SDC,
+47,st_bench,179,lcc,--,,no_repair,placeholder or missing value,True,1,pattern,,,,2c,no candidate satisfies the SDC,
+48,st_bench,236,language,portugese,portuguese,typo,,False,0,,,,portuguese,english,no SDC covers this column,portuguese
+49,st_bench,357,name,richard phiillps,richard phillips,typo,,False,1,sbert,richard philips,richard philips,richard phillips,richard flockhart,"dictionary, 2 edit(s), accepted by 1 SDC(s)",richard philips
+50,st_bench,389,b,housing susbsidy,housing subsidy,typo,,False,0,,,,housing subsidy,overtime,no SDC covers this column,housing subsidy
+51,st_bench,412,f,ngpnwg,,no_repair,,True,7,pattern,,,ngong,ngp05162,no candidate satisfies the SDC,
+52,st_bench,424,definition,temporally action to replace containment action till corrective action implemented,,no_repair,,False,0,,,,temporary action to replaced containment action will corrective action implemented,action to contain non-conformance (usually sorting) till countermeasure or corrective action implemented,no SDC covers this column,temporary action to replaced containment action will corrective action implemented
+53,st_bench,436,ct1,0,,no_repair,placeholder or missing value,False,0,,,,,event,no SDC covers this column,
+54,st_bench,442,commbuys mbpo link,0,,no_repair,placeholder or missing value,False,0,,,,,po-17-1080-osd03-osd03-10332,no SDC covers this column,
+55,st_bench,469,job title,implimenter,implementer,typo,,False,0,,,,implemented,director,no SDC covers this column,implemented
+56,st_bench,472,c,"accidental falls, accidental drowing and submersion","accidental falls, accidental drowning and submersion",typo,,False,0,,,,"accidental falls, accidental growing and subversion",accidental cause by fire,no SDC covers this column,"accidental falls, accidental growing and subversion"
+57,st_bench,504,a,troop/group sponsorhips,troop/group sponsorships,typo,,False,0,,,,troops/group sponsorships,troop dues,no SDC covers this column,troops/group sponsorships
+58,st_bench,514,k,-,,no_repair,placeholder or missing value,True,3,"pattern,pyfunc",,,,4.70572462220595e-2,no candidate satisfies the SDC,
+59,st_bench,518,q,0,,no_repair,placeholder or missing value,False,0,,,,,hyp,no SDC covers this column,
+60,st_bench,524,nqf endorsement,witthdrawn,withdrawn,typo,,False,0,,,,withdrawn,endorsed,no SDC covers this column,withdrawn
+61,st_bench,620,clean country,self-employed,,no_repair,value from another column,True,3,"embed,sbert",,,,singapore,no candidate satisfies the SDC,
+62,st_bench,652,region,xoutlets,,no_repair,unclear what was intended,True,2,embed,outlets,outlet,outlets,other,"dictionary, 1 edit(s), accepted by 2 SDC(s)",outlets
+63,st_bench,684,first name,syndey,sydney,typo,,False,2,"embed,sbert",sydney,,sydney,sandy,"dictionary, 1 edit(s), accepted by 2 SDC(s)",sydney
+64,st_bench,686,bp,66240,,no_repair,,True,2,pattern,,,,bp 210,no candidate satisfies the SDC,
+65,st_bench,697,c204,?,,no_repair,placeholder or missing value,False,0,,,,,3.67697e-4,no SDC covers this column,
+66,st_bench,698,usually manages,acuatrial executives,actuarial executives,typo,,False,1,sbert,actuarial executives,actuarial executives,actuarial executives,chartering executive,"dictionary, 2 edit(s), accepted by 1 SDC(s)",actuarial executives
+67,st_bench,702,last inspection date,new facility,,no_repair,metadata,True,7,pyfunc,,,,12/3/2020,no candidate satisfies the SDC,
+68,st_bench,708,rs number,na,,no_repair,placeholder or missing value,True,5,pattern,,,,rs28940569,no candidate satisfies the SDC,
+69,st_bench,749,line_desc,benficiary services,beneficiary services,typo,,False,0,,,,beneficiary services,beneficiary services,no SDC covers this column,beneficiary services
+70,st_bench,762,e,faulty equipmnent is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,typo,,False,1,doduo,faulty equipment is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,faulty equipment is taken out of use until fixed or disposed,none identified at this stage,"dictionary, 1 edit(s), accepted by 1 SDC(s)",faulty equipment is taken out of use until fixed or disposed
+71,st_bench,805,lunch,12.:30-13:30,12:30-13:30,format,,False,3,pyfunc,,,12:30-13:30,12:30-13:30,value is inside the SDC domain,
+72,st_bench,905,a,higher call nurisng center,higher call nursing center,typo,,False,0,,,,higher all nursing center,harrah nursing center,no SDC covers this column,higher all nursing center
+73,st_bench,928,column4,(reqired) account  code,(required) account  code,typo,,False,0,,,,(required) account  code,debit,no SDC covers this column,(required) account  code
+74,st_bench,933,name of the company,maharasthra gujarat transport services,maharashtra gujarat transport services,typo,,False,0,,,,maharashtra gujarat transport services,maharashtra gujarat transport services,no SDC covers this column,maharashtra gujarat transport services
+75,st_bench,942,address4,galwat,galway,typo,,False,0,,,,galway,galway,no SDC covers this column,galway
+76,st_bench,976,state,germany,,no_repair,incompatible value,False,12,"doduo,embed,sbert",,,,ga,value is inside the SDC domain,
+77,st_bench,979,codist,280000,,no_repair,,True,3,pattern,,,,28i001,no candidate satisfies the SDC,
+78,st_bench,1002,twitter page for tweet,__/status/799512626703323140,,no_repair,"truncated URL, user unknown",True,4,pyfunc,,,__/states/799512626703323140,/status/801102546748194816,no candidate satisfies the SDC,
+79,st_bench,1004,f,indonasia,indonesia,typo,,False,25,"doduo,embed,sbert",indonesia,indonesia,indonesia,malaysia,"dictionary, 1 edit(s), accepted by 25 SDC(s)",indonesia
+80,st_bench,1020,erg section (drop down list),dashbord indicators,dashboard indicators,typo,,False,0,,,,dashboard indicators,decarbonisation,no SDC covers this column,dashboard indicators
+81,st_bench,1028,b,0,,no_repair,placeholder or missing value,False,3,embed,,,,jay,value is inside the SDC domain,
+82,st_bench,1061,email,x,,no_repair,placeholder or missing value,False,0,,,,,@,no SDC covers this column,
+83,st_bench,1061,email,neuveden,,no_repair,"Czech for ""not specified""",False,0,,,,nuveen,nemá,no SDC covers this column,nuveen
+84,st_bench,1065,urls in tweet,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove http://ow.ly/t56ij,,no_repair,two URLs merged into one cell,False,9,"pyfunc,validator",,,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove,http://www.kokomotribune.com/local/x651198138/innovative-educator-jessica-breedlove,no candidate satisfies the SDC,
+85,st_bench,1067,notes or comments,includes kindergarden,includes kindergarten,typo,,False,0,,,,includes kindergarten,neoc sitrep #39:,no SDC covers this column,includes kindergarten
+86,st_bench,1079,grantee,caretet county,carteret county,typo,"Carteret County, NC",False,0,,,,career county,harnett county,no SDC covers this column,career county
+87,st_bench,1085,sub sector of assistance,distribution of hygeine items voucher,distribution of hygiene items voucher,typo,,False,0,,,,distribution of hygiene items voucher,distribution of hygiene kits,no SDC covers this column,distribution of hygiene items voucher
+88,st_bench,1133,a,refridgerator,refrigerator,typo,,False,0,,,,refrigerator,projectors,no SDC covers this column,refrigerator
+89,st_bench,1171,a,higher call nurisng center,higher call nursing center,typo,,False,0,,,,higher all nursing center,harrah nursing center,no SDC covers this column,higher all nursing center

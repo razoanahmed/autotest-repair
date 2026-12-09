@@ -64,25 +64,36 @@ def max_token_edits(token):
 
 
 # ------------------------------------------------------- candidate generation
+def normalise(v):
+    return re.sub(r"[^a-z0-9]", "", v.lower())
+
+
+def typo_like(error, vocab):
+    return any(vocab.suspicious(t) for t in TOKEN_RE.findall(error.lower()) if len(t) >= 3)
+
+
 def column_candidates(error, column_values, vocab, max_rel=0.34):
     """Other values of the same column that are close to the error. If the error
-    contains no suspicious token it is not a typo (e.g. a placeholder made of valid
-    words or digits), so only a one-edit format fix (space, punctuation) is allowed."""
-    typo_like = any(vocab.suspicious(t) for t in TOKEN_RE.findall(error) if len(t) >= 3)
+    contains no suspicious token it is not a typo (e.g. a placeholder or a short
+    code made of valid words or digits), so only a format fix is allowed: a value
+    that is identical once case, spaces and punctuation are ignored."""
+    typo = typo_like(error, vocab)
     out = []
     for v in column_values:
         if v == error:
             continue
         d = OSA.distance(error, v)
-        limit = max(1, int(max_rel * max(len(error), len(v)))) if typo_like else 1
-        if d <= limit:
+        if typo:
+            if d <= max(1, int(max_rel * max(len(error), len(v)))):
+                out.append((v, d, "column"))
+        elif normalise(v) == normalise(error) and normalise(v):
             out.append((v, d, "column"))
     return out
 
 
 def dictionary_candidates(error, vocab, per_token=3, max_variants=25):
     """Replace out-of-vocabulary tokens with close, frequent dictionary words."""
-    spans = [(m.start(), m.end(), m.group()) for m in TOKEN_RE.finditer(error)]
+    spans = [(m.start(), m.end(), m.group()) for m in TOKEN_RE.finditer(error.lower())]
     fixable = [(s, e, t) for s, e, t in spans if len(t) >= 3 and vocab.suspicious(t)]
     if not fixable:
         return []
@@ -150,8 +161,12 @@ def repair_sdc(error, column_values, rules, vocab, strict=False):
     the value, or else those whose pre-condition holds). Returns (value or None, info)."""
     if not rules:
         return None, "no SDC covers this column"
-    cands = column_candidates(error, column_values, vocab) + dictionary_candidates(error, vocab)
     checks = [DomainCheck(r, strict) for r in rules]
+    if not typo_like(error, vocab) and all(c.accepts(error) for c in checks):
+        # The SDCs consider the value valid for this domain (e.g. a real state code in
+        # the wrong row). Fixing it needs evidence from other rows: abstain.
+        return None, "value is inside the SDC domain"
+    cands = column_candidates(error, column_values, vocab) + dictionary_candidates(error, vocab)
     for value, dist, source in rank(cands, vocab, checks):
         if all(c.accepts(value) for c in checks):
             return value, f"{source}, {dist} edit(s), accepted by {len(checks)} SDC(s)"

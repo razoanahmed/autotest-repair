@@ -58,9 +58,11 @@ if __name__ == "__main__":
                      "sdc_repair": ours, "sdc_repair_strict": strict, "dictionary": dic,
                      "nearest_in_column": near, "sdc_repair_info": why})
     df = pd.DataFrame(rows)
+    # Hybrid: SDC-guided repair where an SDC covers the column, dictionary repair elsewhere.
+    df["hybrid"] = [s if n > 0 else d for s, n, d in zip(df.sdc_repair, df.n_domain_sdcs, df.dictionary)]
     df.to_csv(os.path.join(ab.ROOT, "results", "repair_per_error.csv"), index=False)
 
-    methods = ["sdc_repair", "sdc_repair_strict", "dictionary", "nearest_in_column"]
+    methods = ["sdc_repair", "sdc_repair_strict", "hybrid", "dictionary", "nearest_in_column"]
     summary = [dict(score(df, m), subset="all 89 errors") for m in methods]
     covered = df[df.n_domain_sdcs > 0]
     summary += [dict(score(covered, m), subset=f"{len(covered)} errors in columns an SDC covers")

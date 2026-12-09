@@ -1,9 +1,11 @@
 method,repairs_made,correct,precision,recall,f1,abstained_on_no_repair,subset
-sdc_repair,26,19,0.731,0.373,0.494,37/38,all 89 errors
-sdc_repair_strict,20,15,0.75,0.294,0.423,37/38,all 89 errors
-dictionary,59,37,0.627,0.725,0.673,30/38,all 89 errors
+sdc_repair,24,18,0.75,0.353,0.48,37/38,all 89 errors
+sdc_repair_strict,19,14,0.737,0.275,0.4,37/38,all 89 errors
+hybrid,53,35,0.66,0.686,0.673,34/38,all 89 errors
+dictionary,57,37,0.649,0.725,0.685,31/38,all 89 errors
 nearest_in_column,89,7,0.079,0.137,0.1,0/38,all 89 errors
-sdc_repair,26,19,0.731,0.76,0.745,24/25,50 errors in columns an SDC covers
-sdc_repair_strict,20,15,0.75,0.6,0.667,24/25,50 errors in columns an SDC covers
-dictionary,29,20,0.69,0.8,0.741,21/25,50 errors in columns an SDC covers
+sdc_repair,24,18,0.75,0.72,0.735,24/25,50 errors in columns an SDC covers
+sdc_repair_strict,19,14,0.737,0.56,0.636,24/25,50 errors in columns an SDC covers
+hybrid,24,18,0.75,0.72,0.735,24/25,50 errors in columns an SDC covers
+dictionary,28,20,0.714,0.8,0.755,21/25,50 errors in columns an SDC covers
 nearest_in_column,50,3,0.06,0.12,0.08,0/25,50 errors in columns an SDC covers
