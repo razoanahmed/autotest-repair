@@ -85,7 +85,7 @@ run directly after `setup.sh`.
   On the authors' demo table, the confidences of the remaining rules match the
   authors' published output exactly.
 - The cleaning datasets come from the Raha project (https://github.com/BigDaMa/raha);
-  see `data/raw/cleaning/RAHA_LICENSE`. Adult, food and soccer were not available
+  Apache 2.0 license, see `data/raw/cleaning/RAHA_LICENSE.md`. Adult, food and soccer were not available
   with clean versions, so they are not used.
 - Auto-Test: Q. Chen et al., "Auto-Test: Learning Semantic-Domain Constraints for
   Unsupervised Error Detection in Tables", Proc. ACM Manag. Data 3(3), 2025.
