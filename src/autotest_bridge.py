@@ -64,7 +64,38 @@ doduo_model.BertForMultiOutputClassification.load_state_dict = _load_state_dict
 from util import utils, sbert_utils, doduo_utils  # noqa: E402
 from check import embed_check, sbert_check, pattern_check, validator_check, pyfunc_check, doduo_check  # noqa: E402
 
-# 4) Load Sentence-BERT from the local copy (no internet needed).
+# 4) Cache Doduo predictions per value on disk: scoring is slow (one BERT pass per
+#    value), and the cache lets long runs resume after an interruption.
+import pickle  # noqa: E402
+DODUO_CACHE = os.path.join(MODELS, "doduo_scores", "value_cache.pkl")
+_doduo_cache, _doduo_new = {}, 0
+if os.path.exists(DODUO_CACHE):
+    with open(DODUO_CACHE, "rb") as _f:
+        _doduo_cache = pickle.load(_f)
+_doduo_predict = doduo_utils.predict
+
+
+def save_doduo_cache():
+    os.makedirs(os.path.dirname(DODUO_CACHE), exist_ok=True)
+    with open(DODUO_CACHE + ".part", "wb") as f:
+        pickle.dump(_doduo_cache, f)
+    os.replace(DODUO_CACHE + ".part", DODUO_CACHE)
+
+
+def _cached_predict(dist_val, model=None):
+    global _doduo_new
+    key = tuple(dist_val)
+    if key not in _doduo_cache:
+        _doduo_cache[key] = _doduo_predict(dist_val, model=model)
+        _doduo_new += 1
+        if _doduo_new % 25 == 0:
+            save_doduo_cache()
+    return _doduo_cache[key]
+
+
+doduo_utils.predict = _cached_predict
+
+# 5) Load Sentence-BERT from the local copy (no internet needed).
 from sentence_transformers import SentenceTransformer  # noqa: E402
 sbert_utils.tried_load_sbert_dict = True
 sbert_utils.model = SentenceTransformer(SBERT_MODEL, device="cpu")
@@ -87,24 +118,35 @@ def columns_from_table(table: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def detect(df: pd.DataFrame, rules, n_proc: int = 2) -> pd.DataFrame:
-    """Apply SDCs to columns in the authors' format (columns: header, dist_val).
-    Returns one row per (column, flagged value) with the highest confidence,
-    following online_detect.py."""
+def match(df: pd.DataFrame, rules, n_proc: int = 2):
+    """Evaluate the pre-conditions of all rules on all columns.
+    Returns (matching, sbert_emb, doduo_scores); matching maps a pre-condition
+    to the indexes of the columns where it holds."""
     sbert_emb = None
     if any(r[0][0] == "sbert" for r in rules):
         sbert_emb = sbert_utils.dist_val_embeddings_parallel(df, n_proc=n_proc)
     doduo_scores = None
     if any(r[0][0] == "doduo" for r in rules):
-        score_dir = os.path.join(MODELS, "doduo_scores")
-        os.makedirs(score_dir, exist_ok=True)
-        fname = f"tmp_{os.getpid()}_dist_val_scores.pickle"
-        doduo_utils.dist_val_scores_parallel(df, score_dir, fname, n_proc=n_proc)
-        doduo_scores = pd.read_pickle(os.path.join(score_dir, fname))
+        doduo_scores = df["dist_val"].apply(
+            lambda vals: doduo_utils.predict_multi_row(pd.DataFrame({"dist_val": [[v] for v in vals]})))
+        save_doduo_cache()
     pre_list = list(set(r[0] for r in rules))
     matching = utils.build_matching_idx_dict_from_pre_list_parallel(
         df, pre_list, n_proc=n_proc, sbert_dist_val_embeddings=sbert_emb, doduo_dist_val_scores=doduo_scores)
 
+    return matching, sbert_emb, doduo_scores
+
+
+def applicable_rules(matching, rules, col_idx):
+    """Rules whose pre-condition holds on column col_idx (the column is in their domain)."""
+    return [r for r in rules if col_idx in matching.get(tuple(r[0]), [])]
+
+
+def detect(df: pd.DataFrame, rules, n_proc: int = 2, keep_all: bool = False, matched=None) -> pd.DataFrame:
+    """Apply SDCs to columns in the authors' format (columns: header, dist_val).
+    Returns one row per (column, flagged value) with the highest confidence,
+    following online_detect.py."""
+    matching, sbert_emb, doduo_scores = matched if matched is not None else match(df, rules, n_proc)
     results = []
     by_type = lambda t: [r for r in rules if r[1][0] == t]
     if by_type("doduo"):
@@ -129,7 +171,7 @@ def detect(df: pd.DataFrame, rules, n_proc: int = 2) -> pd.DataFrame:
     res["col_idx"] = res.index
     res = res.explode("outlier")            # a rule can flag several values in one column
     res["conf"] = 1 - res["conf"]            # same conversion as online_detect.py
-    res = (res.sort_values("conf", ascending=False)
-              .drop_duplicates(subset=["col_idx", "outlier"], keep="first")
-              .rename(columns={"rule": "SDC"}))
+    res = res.sort_values("conf", ascending=False).rename(columns={"rule": "SDC"})
+    if not keep_all:                         # one row per flagged value, as online_detect.py
+        res = res.drop_duplicates(subset=["col_idx", "outlier"], keep="first")
     return res[["col_idx", "header", "outlier", "conf", "SDC"]].reset_index(drop=True)
