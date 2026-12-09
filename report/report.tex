@@ -1,0 +1,256 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, left=3.17cm, right=3.17cm, top=2.54cm, bottom=2.54cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{chemformula}
+\usepackage{cite}
+\usepackage[colorlinks, linkcolor=black, anchorcolor=black, citecolor=black, urlcolor=black]{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\setlength{\parskip}{0.5em}
+\title{From Error Detection to Error Repair with Semantic-Domain Constraints}
+\author{Khandakar Razoan Ahmed}
+\begin{document}
+\input{title/title.tex}
+\tableofcontents
+\newpage
+
+\begin{abstract}
+Auto-Test~\cite{chen2025autotest} learns Semantic-Domain Constraints (SDCs) from a large table corpus and uses them to detect errors in single table columns. It only detects errors; it never says what the correct value should be. In this project I extend Auto-Test from detection to repair. For a wrong value, I generate candidate replacements from the same column and from a dictionary, keep only the candidates that the learned SDCs accept as part of the column's domain, rank them by how close they are to the wrong value, and abstain when no good candidate exists. I evaluate on 89 errors from the authors' two benchmarks, for which I labelled the correct values, and on 1,531 errors from four public data-cleaning datasets that I did not use while designing the method. On the cleaning datasets, SDC-guided repair is correct in 27 of its 29 repairs (precision 0.93), while a dictionary baseline without the SDC check is correct in only about half of its repairs. However, the released SDCs cover few columns, so recall stays very low (0.02). The main lesson is that SDCs are a reliable guide for repair where they apply, and that their coverage, not the repair step, is the bottleneck.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Data cleaning is usually described as two steps: first find the errors, then fix them~\cite{chu2016cleaning}. Auto-Test~\cite{chen2025autotest}, which I presented in class, is a strong method for the first step. It learns Semantic-Domain Constraints from hundreds of thousands of real table columns. An SDC says, roughly, ``if most values of a column look like city names, a value that is far from city names is an error''. The constraints are learned without labels and can be applied to any new table in under a second.
+
+In my paper review I listed five limitations of Auto-Test. This project addresses one of them: \emph{Auto-Test detects errors but does not repair them}. An end user who sees that ``febuary'' is wrong still has to type ``february'' by hand. My question is:
+
+\begin{quote}
+Can the same learned SDCs that detect an error also guide its repair, and tell us when we should not repair at all?
+\end{quote}
+
+The idea is simple. An SDC does not only say that a value is outside the domain; it also describes the domain itself. A good repair should be a value that the same SDC accepts. So I use the SDCs as a filter on candidate repairs, and I let the method abstain when no candidate passes.
+
+My contributions are:
+\begin{enumerate}
+    \item A way to run the authors' released SDCs in a modern Python environment on an Apple Silicon laptop, using 470 of the 505 released constraints (Section~\ref{sec:running}).
+    \item An SDC-guided repair method with two abstain rules and a hybrid variant (Section~\ref{sec:method}).
+    \item Correct values for the 89 labelled errors in the authors' RT-Bench and ST-Bench benchmarks (Section~\ref{sec:data}).
+    \item An evaluation against three baselines on the benchmarks and on four held-out cleaning datasets, including an honest account of how the method changed during development (Sections~\ref{sec:results} and~\ref{sec:discussion}).
+\end{enumerate}
+
+\section{Background}\label{sec:background}
+
+\subsection{Auto-Test and Semantic-Domain Constraints}
+
+Auto-Test~\cite{chen2025autotest} builds on four kinds of detectors for the semantic type of a column: classifiers such as Sherlock~\cite{hulsebos2019sherlock} and Doduo~\cite{suhara2022doduo}, word and sentence embeddings (GloVe~\cite{pennington2014glove} and Sentence-BERT~\cite{reimers2019sbert}), regular-expression patterns, and validation functions (for example, a date validator). Each detector is turned into a distance $f_t(v)$ between a type $t$ and a value $v$.
+
+An SDC is a triple $r = (P, S, c)$. The pre-condition $P$ holds on a column $C$ if at least a fraction $m$ of its values lie within an inner radius $d_{in}$ of the type. The post-condition $S$ returns the values of $C$ whose distance is larger than an outer radius $d_{out}$; these are reported as errors with confidence $c$. Values between the two radii are not flagged, which protects rare but valid values. Auto-Test learns the parameters from a corpus with statistical tests and selects a small set of about 500 SDCs with an approximation algorithm.
+
+\subsection{Error repair}
+
+Repair methods such as HoloClean~\cite{rekatsinas2017holoclean} and Baran~\cite{mahdavi2020baran} use many signals from the whole table, for example integrity constraints, co-occurrence with other columns, and a few user labels. My setting is narrower on purpose: I only use the single column and the learned SDCs, so the method stays unsupervised and as easy to apply as Auto-Test itself. For spelling errors I count edits with the optimal string alignment distance, where swapping two neighbouring letters is one edit, following Damerau's observation that most typing errors are a single insertion, deletion, substitution or swap~\cite{damerau1964}.
+
+\section{Problem Definition}\label{sec:problem}
+
+I am given a column $C$ (its distinct values), one value $e \in C$ that is known to be wrong, and the set $R_C$ of learned SDCs that cover the column. The SDCs in $R_C$ are those that flagged $e$, or, if none did, those whose pre-condition holds on $C$. The goal is to output either a replacement value $v$ or ``no repair''.
+
+A repair is \emph{correct} if $v$ equals the true value. Some errors have no correct value that could be recovered from the column, for example a placeholder ``-'' or a valid state code in the wrong row. For these the right answer is to abstain. I therefore report how many repairs are made, precision (correct repairs / repairs made), recall (correct repairs / errors that can be repaired), and, on the benchmarks, how many unrepairable errors were correctly left alone.
+
+In the main evaluation the true error positions are given. This separates the quality of repair from the quality of detection; I report detection coverage separately in Section~\ref{sec:coverage}.
+
+\section{Running Auto-Test on My Machine}\label{sec:running}
+
+The authors released their code and the SDCs they learned~\cite{autotestcode}. Their environment uses Python~3.7 and TensorFlow~1.15, which do not run on my Apple Silicon MacBook. I therefore wrote a small bridge module (\texttt{src/autotest\_bridge.py}) that loads the authors' code unchanged in Python~3.10 and:
+\begin{itemize}
+    \item loads the GloVe, Sentence-BERT and BERT models from local files;
+    \item adapts the Doduo model loading to a newer version of the \texttt{transformers} library;
+    \item caches Doduo scores per value on disk, so that long runs can be resumed;
+    \item skips the 35 Sherlock-based SDCs, which need TensorFlow~1.15.
+\end{itemize}
+This leaves 470 of the 505 SDCs in the authors' recommended file (\nolinkurl{rt_train_selected_sdc.csv}). On the authors' demo table, my setup flags ``new facility'' and ``febuary'' with confidences 0.991192 and 0.987600, exactly as in their published output. The two demo errors I miss, ``germany'' and ``Liechstein'', are flagged only by Sherlock rules in the authors' output, so the difference is fully explained by the skipped rules.
+
+\section{SDC-Guided Repair}\label{sec:method}
+
+Figure~\ref{fig:pipeline} shows the method. It has four steps.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.55cm, every node/.style={font=\small},
+  box/.style={draw, rounded corners, align=center, minimum height=1.0cm, text width=2.5cm, fill=gray!8},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box] (in) {Wrong value $e$\\ in column $C$};
+\node[box, right=of in] (cand) {1. Candidates\\ column + dictionary};
+\node[box, right=of cand] (check) {2. Keep those the SDCs accept};
+\node[box, below=0.9cm of check] (rank) {3. Rank by edits, then domain distance};
+\node[box, left=of rank] (out) {Repair $v$\\ or 4. abstain};
+\draw[arr] (in) -- (cand);
+\draw[arr] (cand) -- (check);
+\draw[arr] (check) -- (rank);
+\draw[arr] (rank) -- (out);
+\end{tikzpicture}
+\caption{SDC-guided repair. The SDCs that cover the column act as a filter on candidate repairs and decide when the method abstains.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Step 1: candidates.} Candidates come from two sources. \emph{Column candidates} are other values of the same column within about 30\% of the value's length in edits. \emph{Dictionary candidates} replace suspicious words with close words from the GloVe vocabulary (the 200,000 most frequent words). A word is suspicious if it is not in the vocabulary, or if a word at least ten times more frequent is within the edit limit. The second case matters because common misspellings such as ``febuary'' and ``antartica'' do appear in large vocabularies. The edit limit is 1 for words of up to 4 letters, 2 up to 9 letters, and 3 for longer words.
+
+\paragraph{Step 2: SDC check.} A candidate is kept only if every SDC in $R_C$ accepts it, that is, the candidate is inside the outer ball for embedding rules, matches the pattern for pattern rules, passes the validation function, or has a high enough Doduo score. This is the core of the method: the constraint that defines the domain also decides which repairs are valid.
+
+\paragraph{Step 3: ranking.} Candidates are sorted by number of edits; ties are broken by the mean distance to the SDC domain (relative to each rule's outer radius), then by preferring values already in the column, then by word frequency.
+
+\paragraph{Step 4: abstention.} The method returns the best candidate that passes the check, or abstains if none does. Two further rules make it abstain earlier:
+\begin{itemize}
+    \item \emph{Not a typo.} If the value contains no suspicious word (for example ``months'' or ``9999-12-31 00:00:00.000''), only format fixes are allowed, meaning candidates that are identical once case, spaces and punctuation are ignored (``ware house'' $\rightarrow$ ``warehouse'').
+    \item \emph{Already in the domain.} If the value is not typo-like and all SDCs accept it, it is a valid value in the wrong place (for example the state code ``AR'' where the truth is ``DE''). Fixing it needs other rows, so the method abstains.
+\end{itemize}
+
+\paragraph{Hybrid variant.} When no SDC covers the column, SDC-guided repair always abstains. The hybrid variant uses SDC-guided repair where an SDC covers the column and falls back to the dictionary baseline elsewhere.
+
+\paragraph{Coverage on frequent values.} Auto-Test checks pre-conditions on the distinct values of a column. When the cleaning datasets give me full columns with repeated values, I decide which SDCs cover a column using only values that appear at least twice. Typos are usually rare, and counting each distinct typo as much as a correct value can hide the column's domain (Section~\ref{sec:heldout}).
+
+\section{Experimental Setup}\label{sec:data}
+
+\subsection{Data}
+
+\paragraph{Benchmark errors.} RT-Bench and ST-Bench~\cite{chen2025autotest} each contain 1,200 real columns. Together they have 89 labelled errors in 87 columns, but they do not give the correct values. I labelled them myself: for each error I wrote the correct value, or marked it as ``no repair'' when no sensible value exists (placeholders, metadata, values from another column). I first wrote a draft of all values and then went through every row again, correcting the ones I was not sure about. The result is 51 repairable errors (47 typos, 2 abbreviations, 2 format errors) and 38 unrepairable ones. One malformed benchmark cell (\texttt{['refridgerator'+C1187]}) was read as the error ``refridgerator''.
+
+\paragraph{Cleaning datasets.} The Raha project~\cite{mahdavi2019raha,rahacode} provides dirty and clean versions of beers, flights, hospital, movies, rayyan and tax. I used categorical text columns, meaning at most 100 distinct clean values and mostly non-numeric values, and took each distinct (column, dirty value, clean value) as one error. Movies and rayyan have no errors in such columns. This gives 1,531 errors: 268 in hospital (typos where letters are replaced by ``x''), 1,128 in flights (missing or conflicting times), 100 in tax (mostly valid state codes in the wrong row) and 35 in beers (missing states). Only the hospital errors are typos, so on the other three datasets the right behaviour is mostly to abstain.
+
+\subsection{Baselines}
+\begin{itemize}
+    \item \textbf{Dictionary only}: the same candidates, thresholds and ranking as my method, but without the SDC check and without the ``already in the domain'' rule. This shows what the SDCs add.
+    \item \textbf{Nearest value in column}: replace the value with the closest other value of the column. It never abstains.
+    \item \textbf{Most frequent value} (cleaning datasets only, because the benchmarks list distinct values without counts): replace the value with the most frequent value of the column.
+\end{itemize}
+
+\subsection{Development and held-out data}
+I designed the method while looking at the benchmark errors, so the benchmark numbers are optimistic. The cleaning datasets were only used for testing. After the first held-out run I added the two abstain rules and the frequent-value coverage. I report the first held-out results as well, so that the effect of these changes is visible (Section~\ref{sec:history}).
+
+\section{Results}\label{sec:results}
+
+\subsection{How often SDCs apply}\label{sec:coverage}
+
+Auto-Test (with 470 SDCs) flags only 24 of the 89 benchmark errors, and only 7 of the 51 repairable ones. In 50 of the 89 cases at least one SDC covers the column; most of these are embedding, Sentence-BERT and pattern rules. On the cleaning datasets Auto-Test flags none of the 1,531 errors with the released SDCs. With the frequent-value rule, SDCs cover the columns of 34 hospital errors (the county and state columns), all tax and beers errors, and no flights errors. This low coverage shapes all results below.
+
+\subsection{Benchmark errors}
+
+Table~\ref{tab:bench} shows the results on the 89 benchmark errors. Over all errors, SDC-guided repair is the most precise method (0.75) and correctly leaves 37 of the 38 unrepairable errors alone, against 31 for the dictionary baseline. Its recall is low (0.35) because 39 errors are in columns that no SDC covers. On the 50 errors in covered columns, its recall is 0.72, close to the dictionary baseline (0.80), with higher precision and better abstention. Using the inner ball instead of the outer ball in the SDC check (``strict'') makes fewer repairs without improving precision. Simply taking the nearest value of the column works badly, because only 8 of the 51 correct values appear anywhere in their own column.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrc}
+\toprule
+Method & Repairs & Correct & Precision & Recall & Correct abstentions \\
+\midrule
+\multicolumn{6}{l}{\emph{All 89 errors (51 repairable, 38 not)}}\\
+SDC-guided repair & 24 & 18 & \textbf{0.75} & 0.35 & \textbf{37 / 38} \\
+SDC-guided, strict & 19 & 14 & 0.74 & 0.27 & 37 / 38 \\
+Hybrid & 53 & 35 & 0.66 & 0.69 & 34 / 38 \\
+Dictionary only & 57 & 37 & 0.65 & \textbf{0.73} & 31 / 38 \\
+Nearest value in column & 89 & 7 & 0.08 & 0.14 & 0 / 38 \\
+\midrule
+\multicolumn{6}{l}{\emph{50 errors in columns covered by an SDC (25 repairable, 25 not)}}\\
+SDC-guided repair & 24 & 18 & \textbf{0.75} & 0.72 & \textbf{24 / 25} \\
+Dictionary only & 28 & 20 & 0.71 & \textbf{0.80} & 21 / 25 \\
+Nearest value in column & 50 & 3 & 0.06 & 0.12 & 0 / 25 \\
+\bottomrule
+\end{tabular}
+\caption{Repair of the 89 labelled benchmark errors (true error positions given). Recall is computed over repairable errors. The hybrid equals SDC-guided repair on covered columns.}
+\label{tab:bench}
+\end{table}
+
+\subsection{Held-out cleaning datasets}\label{sec:heldout}
+
+Table~\ref{tab:heldout} and Figure~\ref{fig:heldout} show the results on the 1,531 cleaning-dataset errors. SDC-guided repair makes only 29 repairs, but 27 of them are correct (precision 0.93). The two wrong repairs are both in the hospital county column: ``coffxx'' became ``coffey'' instead of ``coffee'', and ``xee'' became ``fee'' instead of ``lee''. Both candidates are real words and real county names, and the SDC cannot tell them apart.
+
+The baselines repair much more and are wrong much more. On flights, the dictionary baseline makes 212 repairs and none is correct, for example ``7:10aDec 1'' $\rightarrow$ ``7:00aDec 1'' where the truth is ``7:10 a.m.''. On tax, the nearest-value baseline turns 95 valid but misplaced state codes into other wrong codes. SDC-guided repair makes no repair at all on beers, flights and tax, which is the right behaviour for errors that cannot be fixed from one column.
+
+On hospital, the picture is different. There most errors are typos and the correct value appears many times in the column, so the nearest-value baseline (0.97 recall) and the dictionary baseline (0.87) work very well, while SDC-guided repair reaches only 0.10 recall because an SDC covers only the county and state columns. Where it does apply, in the county column, it fixes 27 of the 32 errors and abstains on the rest. The hybrid variant recovers most of the dictionary baseline's recall on hospital (0.87), but overall it behaves like the dictionary baseline because most columns have no SDC.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Repairs & Correct & Wrong & Precision & Recall \\
+\midrule
+SDC-guided repair & 29 & 27 & \textbf{2} & \textbf{0.93} & 0.02 \\
+Hybrid & 457 & 232 & 225 & 0.51 & 0.15 \\
+Dictionary only & 458 & 235 & 223 & 0.51 & 0.15 \\
+Nearest value in column & 1,531 & 323 & 1,208 & 0.21 & \textbf{0.21} \\
+Most frequent value & 1,477 & 54 & 1,423 & 0.04 & 0.04 \\
+\bottomrule
+\end{tabular}
+\caption{Repair of 1,531 distinct errors in the beers, flights, hospital and tax datasets (true error positions given).}
+\label{tab:heldout}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{heldout_repairs.pdf}
+\caption{Correct and wrong repairs on the cleaning datasets. SDC-guided repair makes few repairs but almost no wrong ones.}
+\label{fig:heldout}
+\end{figure}
+
+\subsection{How the method changed during development}\label{sec:history}
+
+Table~\ref{tab:history} shows three versions. The first version used plain edit distance and only checked words that were missing from the vocabulary. Looking at its mistakes on the benchmarks, I made three changes: swaps count as one edit, frequent near-misses count as suspicious words, and ties are broken by distance to the SDC domain. This version was then tested on the cleaning datasets and failed badly there: 96 of its 101 repairs were wrong, almost all of them in tax, where ``AR'' was changed to ``AZ'' and similar. It also made almost no hospital repairs, because no SDC covered the hospital columns. The final version adds the two abstain rules and the frequent-value coverage. Because these changes were made after seeing the held-out data, the final held-out numbers are not fully independent; the first held-out run is the strictly unseen result.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Benchmarks (89)} & \multicolumn{2}{c}{Cleaning datasets (1,531)} \\
+Version & Precision & Abstentions (covered) & Correct / repairs & Precision \\
+\midrule
+1. First version & 0.58 & 21 / 25 & -- & -- \\
+2. Typo-model fixes & 0.73 & 24 / 25 & 5 / 101 & 0.05 \\
+3. Final (abstain rules) & 0.75 & 24 / 25 & 27 / 29 & 0.93 \\
+\bottomrule
+\end{tabular}
+\caption{SDC-guided repair across versions. Abstentions are correct abstentions on the 25 unrepairable errors in covered columns. Version 1 was not run on the cleaning datasets.}
+\label{tab:history}
+\end{table}
+
+\subsection{Error analysis}
+
+Correct repairs on the benchmarks include ``argiculture'' $\rightarrow$ ``agriculture'', ``febuary'' $\rightarrow$ ``february'', ``llyod'' $\rightarrow$ ``lloyd'', ``syndey'' $\rightarrow$ ``sydney'' and ``acuatrial executives'' $\rightarrow$ ``actuarial executives''. The wrong ones show three patterns:
+\begin{itemize}
+    \item \emph{Another real word is just as close}: ``mauv'' $\rightarrow$ ``maui'' (truth ``mauve''), ``strenghtened belt'' $\rightarrow$ ``strengthened felt''. The SDC accepts both, because both are ordinary English words.
+    \item \emph{The right word is too far or too rare}: ``liechstein'' needs three insertions to reach ``liechtenstein''; the method chose ``pechstein''.
+    \item \emph{Abbreviations}: ``aus'' became ``us'' instead of ``australia''. Edit-based candidates cannot expand abbreviations.
+\end{itemize}
+The dictionary baseline, without the SDC check, also changes values that should be left alone, such as ``\#ref!'' $\rightarrow$ ``\#red!'' and the Czech word ``neuveden'' (``not specified'') $\rightarrow$ ``nuveen''. These are exactly the cases where the SDC check, or the ``not a typo'' rule, makes the method abstain.
+
+\section{Discussion and Limitations}\label{sec:discussion}
+
+The results answer my question in two parts. Yes, SDCs are a useful guide for repair: where they apply, the repairs are mostly correct, and the SDCs help the method recognise errors that should not be repaired at all. But the method's reach is bounded by SDC coverage. In the cleaning datasets, the released SDCs did not flag a single error, and they covered only a few columns. Long text values such as hospital names, addresses and measure descriptions have no learned semantic domain.
+
+The study has several limitations:
+\begin{itemize}
+    \item \textbf{Small labelled set.} The 89 benchmark errors were labelled by one person (me), and only 51 can be repaired. A few errors can change the numbers noticeably.
+    \item \textbf{Development on test data.} The benchmark errors guided the design, and the final abstain rules were added after the first held-out run. Table~\ref{tab:history} shows the earlier results for this reason.
+    \item \textbf{Missing Sherlock rules.} I used 470 of 505 SDCs. The 35 Sherlock rules catch some errors that my setup misses, as the demo table shows.
+    \item \textbf{Known error positions.} The evaluation gives the true error positions. Combined with Auto-Test's own detection, the end-to-end recall would be much lower.
+    \item \textbf{Single column only.} Like Auto-Test, the method cannot use other columns, so it cannot fix valid values in the wrong row (tax) or missing values (beers).
+\end{itemize}
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+I extended Auto-Test from error detection to error repair by using its learned Semantic-Domain Constraints as a filter on candidate repairs and as a signal for when to abstain. On held-out cleaning datasets, SDC-guided repair was correct in 27 of 29 repairs, while baselines without the SDC check made hundreds of wrong changes. Its recall, however, is limited by how few columns the released SDCs cover.
+
+Three directions follow from this. First, coverage could be improved by learning SDCs for more semantic types, or by deciding coverage on frequent values, as I did for the cleaning datasets, inside Auto-Test itself. Second, other columns could provide the evidence that a single column lacks, for example by conditioning an SDC on another column, similar to conditional functional dependencies. Third, the repair step could suggest several ranked candidates to the user instead of one, which fits the end-user setting of Auto-Test, where people review and accept suggestions.
+
+All code, labels and results are available in my project repository, \url{https://github.com/razoanahmed/autotest-repair}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
