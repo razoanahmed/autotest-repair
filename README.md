@@ -65,6 +65,8 @@ part of the repository.
 
 ## How to run
 
+Needs Python 3.10 (on macOS: `brew install python@3.10`), git, curl and unzip.
+
 ```bash
 ./setup.sh                                   # once; downloads about 2 GB
 .venv/bin/python src/run_detection.py \

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Set up the project: authors' code, models and Python environment.
-# Tested on Ubuntu 22.04 (arm64) with Python 3.10.
+# Tested on macOS (Apple Silicon) and Ubuntu 22.04 (arm64) with Python 3.10.
 set -e
 cd "$(dirname "$0")"
 
@@ -10,8 +10,13 @@ if [ ! -d autotest_original ]; then
   git -C autotest_original checkout 4acf65c
 fi
 
-# 2. Python environment
-python3 -m venv .venv
+# 2. Python environment (Python 3.10; set PYTHON=... to use another interpreter)
+PY="${PYTHON:-$(command -v python3.10 || true)}"
+if [ -z "$PY" ]; then
+  echo "Python 3.10 not found. On macOS: brew install python@3.10" >&2
+  exit 1
+fi
+"$PY" -m venv .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements.txt
 
