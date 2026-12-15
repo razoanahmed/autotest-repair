@@ -101,7 +101,7 @@ Figure~\ref{fig:pipeline} shows the method. It has four steps.
 
 \paragraph{Step 2: SDC check.} A candidate is kept only if every SDC in $R_C$ accepts it, that is, the candidate is inside the outer ball for embedding rules, matches the pattern for pattern rules, passes the validation function, or has a high enough Doduo score. This is the core of the method: the constraint that defines the domain also decides which repairs are valid.
 
-\paragraph{Step 3: ranking.} Candidates are sorted by number of edits; ties are broken by the mean distance to the SDC domain (relative to each rule's outer radius), then by preferring values already in the column, then by word frequency.
+\paragraph{Step 3: ranking.} Candidates are sorted by number of edits; ties are broken by the mean distance to the SDC domain (relative to each rule's outer radius), then by preferring values already in the column, then by word frequency, and finally alphabetically, so that every run gives the same result.
 
 \paragraph{Step 4: abstention.} The method returns the best candidate that passes the check, or abstains if none does. Two further rules make it abstain earlier:
 \begin{itemize}
@@ -171,7 +171,7 @@ Table~\ref{tab:heldout} and Figure~\ref{fig:heldout} show the results on the 1,5
 
 The baselines repair much more and are wrong much more. On flights, the dictionary baseline makes 212 repairs and none is correct, for example ``7:10aDec 1'' $\rightarrow$ ``7:00aDec 1'' where the truth is ``7:10 a.m.''. On tax, the nearest-value baseline turns 95 valid but misplaced state codes into other wrong codes. SDC-guided repair makes no repair at all on beers, flights and tax, which is the right behaviour for errors that cannot be fixed from one column.
 
-On hospital, the picture is different. There most errors are typos and the correct value appears many times in the column, so the nearest-value baseline (0.97 recall) and the dictionary baseline (0.87) work very well, while SDC-guided repair reaches only 0.10 recall because an SDC covers only the county and state columns. Where it does apply, in the county column, it fixes 27 of the 32 errors and abstains on the rest. The hybrid variant recovers most of the dictionary baseline's recall on hospital (0.87), but overall it behaves like the dictionary baseline because most columns have no SDC.
+On hospital, the picture is different. There most errors are typos and the correct value appears many times in the column, so the nearest-value baseline (0.97 recall) and the dictionary baseline (0.87) work very well, while SDC-guided repair reaches only 0.10 recall because an SDC covers only the county and state columns. Where it does apply, in the county column, it fixes 27 of the 32 errors and abstains on the rest. The hybrid variant recovers most of the dictionary baseline's recall on hospital (0.86), but overall it behaves like the dictionary baseline because most columns have no SDC.
 
 \begin{table}[t]
 \centering
@@ -181,8 +181,8 @@ On hospital, the picture is different. There most errors are typos and the corre
 Method & Repairs & Correct & Wrong & Precision & Recall \\
 \midrule
 SDC-guided repair & 29 & 27 & \textbf{2} & \textbf{0.93} & 0.02 \\
-Hybrid & 457 & 232 & 225 & 0.51 & 0.15 \\
-Dictionary only & 458 & 235 & 223 & 0.51 & 0.15 \\
+Hybrid & 457 & 231 & 226 & 0.51 & 0.15 \\
+Dictionary only & 458 & 234 & 224 & 0.51 & 0.15 \\
 Nearest value in column & 1,531 & 323 & 1,208 & 0.21 & \textbf{0.21} \\
 Most frequent value & 1,477 & 54 & 1,423 & 0.04 & 0.04 \\
 \bottomrule

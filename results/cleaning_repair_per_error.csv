@@ -135,42 +135,42 @@ flights,sched_dep_time,7:10aDec 1,7:10 a.m.,False,0,,7:00aDec 1,7:00aDec 1,7:10 
 flights,sched_dep_time,6:40aDec 1,6:40 a.m.,False,0,,6:00aDec 1,6:00aDec 1,7:10 a.m.,no SDC covers this column,6:00aDec 1
 flights,sched_dep_time,8:19aDec 1,8:00 a.m.,False,0,,8:15aDec 1,8:15aDec 1,7:10 a.m.,no SDC covers this column,8:15aDec 1
 flights,sched_dep_time,8:41aDec 1,8:41 a.m.,False,0,,8:40aDec 1,8:40aDec 1,7:10 a.m.,no SDC covers this column,8:40aDec 1
-flights,sched_dep_time,11:25aDec 1,11:25 a.m.,False,0,,11:15aDec 1,11:05aDec 1,7:10 a.m.,no SDC covers this column,11:15aDec 1
+flights,sched_dep_time,11:25aDec 1,11:25 a.m.,False,0,,10:25aDec 1,11:05aDec 1,7:10 a.m.,no SDC covers this column,10:25aDec 1
 flights,sched_dep_time,10:39aDec 1,10:39 a.m.,False,0,,10:39apec 1,12:30aDec 1,7:10 a.m.,no SDC covers this column,10:39apec 1
 flights,sched_dep_time,6:14aDec 1,6:00 a.m.,False,0,,6:14apec 1,7:10aDec 1,7:10 a.m.,no SDC covers this column,6:14apec 1
 flights,sched_dep_time,12:30aDec 1,12:30 a.m.,False,0,,12:30apec 1,10:39aDec 1,7:10 a.m.,no SDC covers this column,12:30apec 1
-flights,sched_dep_time,7:35aDec 1,7:35 a.m.,False,0,,7:55aDec 1,7:53aDec 1,7:10 a.m.,no SDC covers this column,7:55aDec 1
-flights,sched_dep_time,9:45aDec 1,9:45 a.m.,False,0,,9:15aDec 1,9:15aDec 1,7:10 a.m.,no SDC covers this column,9:15aDec 1
+flights,sched_dep_time,7:35aDec 1,7:35 a.m.,False,0,,7:05aDec 1,7:53aDec 1,7:10 a.m.,no SDC covers this column,7:05aDec 1
+flights,sched_dep_time,9:45aDec 1,9:45 a.m.,False,0,,6:45aDec 1,9:15aDec 1,7:10 a.m.,no SDC covers this column,6:45aDec 1
 flights,sched_dep_time,10:00aDec 1,9:05 a.m.,False,0,,10:40aDec 1,10:40aDec 1,7:10 a.m.,no SDC covers this column,10:40aDec 1
-flights,sched_dep_time,8:15aDec 1,8:15 a.m.,False,0,,8:05aDec 1,8:19aDec 1,7:10 a.m.,no SDC covers this column,8:05aDec 1
+flights,sched_dep_time,8:15aDec 1,8:15 a.m.,False,0,,7:15aDec 1,8:19aDec 1,7:10 a.m.,no SDC covers this column,7:15aDec 1
 flights,sched_dep_time,7:00aDec 1,7:00 a.m.,False,0,,6:00aDec 1,7:10aDec 1,7:10 a.m.,no SDC covers this column,6:00aDec 1
 flights,sched_dep_time,10:45aDec 1,10:45 a.m.,False,0,,10:15aDec 1,10:15aDec 1,7:10 a.m.,no SDC covers this column,10:15aDec 1
-flights,sched_dep_time,8:05aDec 1,8:05 a.m.,False,0,,8:15aDec 1,8:15aDec 1,7:10 a.m.,no SDC covers this column,8:15aDec 1
-flights,sched_dep_time,11:50aDec 1,11:50 a.m.,False,0,,11:55aDec 1,11:40aDec 1,7:10 a.m.,no SDC covers this column,11:55aDec 1
+flights,sched_dep_time,8:05aDec 1,8:05 a.m.,False,0,,7:05aDec 1,8:15aDec 1,7:10 a.m.,no SDC covers this column,7:05aDec 1
+flights,sched_dep_time,11:50aDec 1,11:50 a.m.,False,0,,11:05aDec 1,11:40aDec 1,7:10 a.m.,no SDC covers this column,11:05aDec 1
 flights,sched_dep_time,11:40aDec 1,11:40 a.m.,False,0,,10:40aDec 1,11:50aDec 1,7:10 a.m.,no SDC covers this column,10:40aDec 1
 flights,sched_dep_time,6:00aDec 1,6:00 a.m.,False,0,,6:40aDec 1,6:40aDec 1,7:10 a.m.,no SDC covers this column,6:40aDec 1
 flights,sched_dep_time,11:05aDec 1,11:05 a.m.,False,0,,11:15aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,11:15aDec 1
 flights,sched_dep_time,8:40aDec 1,8:40 a.m.,False,0,,6:40aDec 1,6:40aDec 1,7:10 a.m.,no SDC covers this column,6:40aDec 1
-flights,sched_dep_time,10:15aDec 1,10:15 a.m.,False,0,,11:15aDec 1,10:45aDec 1,7:10 a.m.,no SDC covers this column,11:15aDec 1
-flights,sched_dep_time,7:53aDec 1,7:53 a.m.,False,0,,7:55aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:55aDec 1
-flights,sched_dep_time,11:45aDec 1,11:45 a.m.,False,0,,11:15aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,11:15aDec 1
+flights,sched_dep_time,10:15aDec 1,10:15 a.m.,False,0,,10:25aDec 1,10:45aDec 1,7:10 a.m.,no SDC covers this column,10:25aDec 1
+flights,sched_dep_time,7:53aDec 1,7:53 a.m.,False,0,,7:35aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:35aDec 1
+flights,sched_dep_time,11:45aDec 1,11:45 a.m.,False,0,,10:45aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,10:45aDec 1
 flights,sched_dep_time,2:46 p.m.,2:30 p.m.,False,0,,,7:45 p.m.,7:10 a.m.,no SDC covers this column,
 flights,sched_dep_time,10:40aDec 1,10:40 a.m.,False,0,,10:00aDec 1,10:00aDec 1,7:10 a.m.,no SDC covers this column,10:00aDec 1
-flights,sched_dep_time,7:15aDec 1,7:15 a.m.,False,0,,7:55aDec 1,7:10aDec 1,7:10 a.m.,no SDC covers this column,7:55aDec 1
+flights,sched_dep_time,7:15aDec 1,7:15 a.m.,False,0,,7:05aDec 1,7:10aDec 1,7:10 a.m.,no SDC covers this column,7:05aDec 1
 flights,sched_dep_time,2:22 p.m.,1:55 p.m.,False,0,,,8:25 p.m.,7:10 a.m.,no SDC covers this column,
-flights,sched_dep_time,9:15aDec 1,9:15 a.m.,False,0,,8:15aDec 1,9:45aDec 1,7:10 a.m.,no SDC covers this column,8:15aDec 1
+flights,sched_dep_time,9:15aDec 1,9:15 a.m.,False,0,,7:15aDec 1,9:45aDec 1,7:10 a.m.,no SDC covers this column,7:15aDec 1
 flights,sched_dep_time,10:25aDec 1,10:25 a.m.,False,0,,10:15aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,10:15aDec 1
-flights,sched_dep_time,7:05aDec 1,7:05 a.m.,False,0,,7:55aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:55aDec 1
+flights,sched_dep_time,7:05aDec 1,7:05 a.m.,False,0,,7:00aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:00aDec 1
 flights,sched_dep_time,6:59aDec 1,6:59 a.m.,False,0,,6:59apec 1,6:40aDec 1,7:10 a.m.,no SDC covers this column,6:59apec 1
 flights,sched_dep_time,8:35aDec 1,8:35 a.m.,False,0,,7:35aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:35aDec 1
 flights,sched_dep_time,11:15aDec 1,11:15 a.m.,False,0,,10:15aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,10:15aDec 1
 flights,sched_dep_time,8:55aDec 1,8:55 a.m.,False,0,,7:55aDec 1,8:15aDec 1,7:10 a.m.,no SDC covers this column,7:55aDec 1
-flights,sched_dep_time,7:55aDec 1,7:55 a.m.,False,0,,7:53aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:53aDec 1
-flights,sched_dep_time,9:05aDec 1,9:05 a.m.,False,0,,8:05aDec 1,9:45aDec 1,7:10 a.m.,no SDC covers this column,8:05aDec 1
-flights,sched_dep_time,7:30aDec 1,7:30 a.m.,False,0,,7:35aDec 1,7:10aDec 1,7:10 a.m.,no SDC covers this column,7:35aDec 1
-flights,sched_dep_time,11:35aDec 1,11:35 a.m.,False,0,,11:15aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,11:15aDec 1
-flights,sched_dep_time,7:25aDec 1,7:25 a.m.,False,0,,7:55aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:55aDec 1
-flights,sched_dep_time,11:55aDec 1,11:55 a.m.,False,0,,11:15aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,11:15aDec 1
+flights,sched_dep_time,7:55aDec 1,7:55 a.m.,False,0,,7:05aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:05aDec 1
+flights,sched_dep_time,9:05aDec 1,9:05 a.m.,False,0,,7:05aDec 1,9:45aDec 1,7:10 a.m.,no SDC covers this column,7:05aDec 1
+flights,sched_dep_time,7:30aDec 1,7:30 a.m.,False,0,,7:00aDec 1,7:10aDec 1,7:10 a.m.,no SDC covers this column,7:00aDec 1
+flights,sched_dep_time,11:35aDec 1,11:35 a.m.,False,0,,11:05aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,11:05aDec 1
+flights,sched_dep_time,7:25aDec 1,7:25 a.m.,False,0,,7:05aDec 1,7:35aDec 1,7:10 a.m.,no SDC covers this column,7:05aDec 1
+flights,sched_dep_time,11:55aDec 1,11:55 a.m.,False,0,,11:05aDec 1,11:25aDec 1,7:10 a.m.,no SDC covers this column,11:05aDec 1
 flights,sched_dep_time,6:45aDec 1,6:45 a.m.,False,0,,6:40aDec 1,6:40aDec 1,7:10 a.m.,no SDC covers this column,6:40aDec 1
 flights,sched_dep_time,11/30 8:00 p.m.,8:00 p.m.,False,0,,,11/30 4:00 p.m.,7:10 a.m.,no SDC covers this column,
 flights,sched_dep_time,11/30 4:16 p.m.,4:16 p.m.,False,0,,,11/30 4:00 p.m.,7:10 a.m.,no SDC covers this column,
@@ -459,55 +459,55 @@ flights,act_dep_time,7:14 a.m.,7:39 a.m.,False,0,,,7:16 a.m.,7:22 a.m.,no SDC co
 flights,act_dep_time,7:02aDec 1,7:16 a.m.,False,0,,6:02aDec 1,7:04aDec 1,7:22 a.m.,no SDC covers this column,6:02aDec 1
 flights,act_dep_time,6:40aDec 1,6:54 a.m.,False,0,,6:41aDec 1,8:40aDec 1,7:22 a.m.,no SDC covers this column,6:41aDec 1
 flights,act_dep_time,8:48aDec 1,8:29 a.m.,False,0,,8:40aDec 1,8:40aDec 1,7:22 a.m.,no SDC covers this column,8:40aDec 1
-flights,act_dep_time,11:54aDec 1,12:11 p.m.,False,0,,11:56aDec 1,11:56aDec 1,7:22 a.m.,no SDC covers this column,11:56aDec 1
-flights,act_dep_time,11:37aDec 1,11:32 a.m.,False,0,,11:33aDec 1,11:30aDec 1,7:22 a.m.,no SDC covers this column,11:33aDec 1
+flights,act_dep_time,11:54aDec 1,12:11 p.m.,False,0,,11:51aDec 1,11:56aDec 1,7:22 a.m.,no SDC covers this column,11:51aDec 1
+flights,act_dep_time,11:37aDec 1,11:32 a.m.,False,0,,11:30aDec 1,11:30aDec 1,7:22 a.m.,no SDC covers this column,11:30aDec 1
 flights,act_dep_time,6:09aDec 1,5:56 a.m.,False,0,,6:02aDec 1,6:02aDec 1,7:22 a.m.,no SDC covers this column,6:02aDec 1
 flights,act_dep_time,12:41aDec 1,12:41 a.m.,False,0,,12:41apec 1,10:42aDec 1,7:22 a.m.,no SDC covers this column,12:41apec 1
 flights,act_dep_time,10:19aDec 1,10:19 a.m.,False,0,,10:10aDec 1,10:10aDec 1,7:22 a.m.,no SDC covers this column,10:10aDec 1
 flights,act_dep_time,9:59aDec 1,10:10 a.m.,False,0,,5:59aDec 1,5:59aDec 1,7:22 a.m.,no SDC covers this column,5:59aDec 1
-flights,act_dep_time,8:12aDec 1,8:12 a.m.,False,0,,8:52aDec 1,8:52aDec 1,7:22 a.m.,no SDC covers this column,8:52aDec 1
-flights,act_dep_time,7:04aDec 1,7:25 a.m.,False,0,,7:08aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:08aDec 1
+flights,act_dep_time,8:12aDec 1,8:12 a.m.,False,0,,8:32aDec 1,8:52aDec 1,7:22 a.m.,no SDC covers this column,8:32aDec 1
+flights,act_dep_time,7:04aDec 1,7:25 a.m.,False,0,,7:02aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:02aDec 1
 flights,act_dep_time,10:42aDec 1,10:55 a.m.,False,0,,10:46aDec 1,10:46aDec 1,7:22 a.m.,no SDC covers this column,10:46aDec 1
 flights,act_dep_time,8:00aDec 1,8:00 a.m.,False,0,,8:40aDec 1,8:40aDec 1,7:22 a.m.,no SDC covers this column,8:40aDec 1
-flights,act_dep_time,11:54aDec 1,12:12 p.m.,False,0,,11:56aDec 1,11:56aDec 1,7:22 a.m.,no SDC covers this column,11:56aDec 1
-flights,act_dep_time,11:56aDec 1,11:56 a.m.,False,0,,11:54aDec 1,11:54aDec 1,7:22 a.m.,no SDC covers this column,11:54aDec 1
-flights,act_dep_time,5:58aDec 1,6:08 a.m.,False,0,,5:59aDec 1,5:59aDec 1,7:22 a.m.,no SDC covers this column,5:59aDec 1
-flights,act_dep_time,11:30aDec 1,11:30 a.m.,False,0,,11:37aDec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,11:37aDec 1
-flights,act_dep_time,6:02aDec 1,6:02 a.m.,False,0,,7:02aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:02aDec 1
-flights,act_dep_time,8:40aDec 1,8:40 a.m.,False,0,,8:48aDec 1,6:40aDec 1,7:22 a.m.,no SDC covers this column,8:48aDec 1
-flights,act_dep_time,10:10aDec 1,10:18 a.m.,False,0,,10:20aDec 1,10:19aDec 1,7:22 a.m.,no SDC covers this column,10:20aDec 1
+flights,act_dep_time,11:54aDec 1,12:12 p.m.,False,0,,11:51aDec 1,11:56aDec 1,7:22 a.m.,no SDC covers this column,11:51aDec 1
+flights,act_dep_time,11:56aDec 1,11:56 a.m.,False,0,,11:51aDec 1,11:54aDec 1,7:22 a.m.,no SDC covers this column,11:51aDec 1
+flights,act_dep_time,5:58aDec 1,6:08 a.m.,False,0,,5:56aDec 1,5:59aDec 1,7:22 a.m.,no SDC covers this column,5:56aDec 1
+flights,act_dep_time,11:30aDec 1,11:30 a.m.,False,0,,11:20aDec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,11:20aDec 1
+flights,act_dep_time,6:02aDec 1,6:02 a.m.,False,0,,6:09aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,6:09aDec 1
+flights,act_dep_time,8:40aDec 1,8:40 a.m.,False,0,,6:40aDec 1,6:40aDec 1,7:22 a.m.,no SDC covers this column,6:40aDec 1
+flights,act_dep_time,10:10aDec 1,10:18 a.m.,False,0,,10:19aDec 1,10:19aDec 1,7:22 a.m.,no SDC covers this column,10:19aDec 1
 flights,act_dep_time,7:49aDec 1,7:49 a.m.,False,0,,7:49apec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:49apec 1
-flights,act_dep_time,11:47aDec 1,12:13 p.m.,False,0,,11:37aDec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,11:37aDec 1
+flights,act_dep_time,11:47aDec 1,12:13 p.m.,False,0,,10:47aDec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,10:47aDec 1
 flights,act_dep_time,11:51aDec 1,3:11 a.m.,False,0,,11:15aDec 1,11:54aDec 1,7:22 a.m.,no SDC covers this column,11:15aDec 1
-flights,act_dep_time,10:46aDec 1,11:05 a.m.,False,0,,10:47aDec 1,10:42aDec 1,7:22 a.m.,no SDC covers this column,10:47aDec 1
+flights,act_dep_time,10:46aDec 1,11:05 a.m.,False,0,,10:42aDec 1,10:42aDec 1,7:22 a.m.,no SDC covers this column,10:42aDec 1
 flights,act_dep_time,3:27 p.m.,3:36 p.m.,False,0,,,3:28 p.m.,7:22 a.m.,no SDC covers this column,
-flights,act_dep_time,7:08aDec 1,7:21 a.m.,False,0,,7:04aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:04aDec 1
+flights,act_dep_time,7:08aDec 1,7:21 a.m.,False,0,,7:02aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:02aDec 1
 flights,act_dep_time,9:14aDec 1,9:14 a.m.,False,0,,7:14aDec 1,9:16aDec 1,7:22 a.m.,no SDC covers this column,7:14aDec 1
-flights,act_dep_time,5:59aDec 1,6:56 a.m.,False,0,,5:58aDec 1,9:59aDec 1,7:22 a.m.,no SDC covers this column,5:58aDec 1
+flights,act_dep_time,5:59aDec 1,6:56 a.m.,False,0,,5:56aDec 1,9:59aDec 1,7:22 a.m.,no SDC covers this column,5:56aDec 1
 flights,act_dep_time,7:10aDec 1,7:30 a.m.,False,0,,7:14aDec 1,7:14aDec 1,7:22 a.m.,no SDC covers this column,7:14aDec 1
 flights,act_dep_time,4:56 p.m.,5:08 p.m.,False,0,,,6:56 p.m.,7:22 a.m.,no SDC covers this column,
 flights,act_dep_time,10:20aDec 1,10:20 a.m.,False,0,,10:10aDec 1,10:10aDec 1,7:22 a.m.,no SDC covers this column,10:10aDec 1
-flights,act_dep_time,7:07aDec 1,7:05 a.m.,False,0,,7:04aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:04aDec 1
-flights,act_dep_time,10:47aDec 1,11:01 a.m.,False,0,,10:46aDec 1,10:42aDec 1,7:22 a.m.,no SDC covers this column,10:46aDec 1
+flights,act_dep_time,7:07aDec 1,7:05 a.m.,False,0,,7:02aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:02aDec 1
+flights,act_dep_time,10:47aDec 1,11:01 a.m.,False,0,,10:42aDec 1,10:42aDec 1,7:22 a.m.,no SDC covers this column,10:42aDec 1
 flights,act_dep_time,6:56aDec 1,7:22 a.m.,False,0,,5:56aDec 1,5:56aDec 1,7:22 a.m.,no SDC covers this column,5:56aDec 1
 flights,act_dep_time,8:31aDec 1,8:51 a.m.,False,0,,8:32aDec 1,8:32aDec 1,7:22 a.m.,no SDC covers this column,8:32aDec 1
-flights,act_dep_time,7:27aDec 1,7:27 a.m.,False,0,,7:22aDec 1,7:07aDec 1,7:22 a.m.,no SDC covers this column,7:22aDec 1
+flights,act_dep_time,7:27aDec 1,7:27 a.m.,False,0,,7:07aDec 1,7:07aDec 1,7:22 a.m.,no SDC covers this column,7:07aDec 1
 flights,act_dep_time,11:15aDec 1,11:15 a.m.,False,0,,11:51aDec 1,11:51aDec 1,7:22 a.m.,no SDC covers this column,11:51aDec 1
 flights,act_dep_time,9:16aDec 1,9:16 a.m.,False,0,,9:14aDec 1,9:14aDec 1,7:22 a.m.,no SDC covers this column,9:14aDec 1
 flights,act_dep_time,7:10aDec 1,7:22 a.m.,False,0,,7:14aDec 1,7:14aDec 1,7:22 a.m.,no SDC covers this column,7:14aDec 1
 flights,act_dep_time,7:51aDec 1,8:04 a.m.,False,0,,7:51apec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:51apec 1
 flights,act_dep_time,8:52aDec 1,8:52 a.m.,False,0,,8:12aDec 1,8:12aDec 1,7:22 a.m.,no SDC covers this column,8:12aDec 1
-flights,act_dep_time,8:32aDec 1,8:56 a.m.,False,0,,8:52aDec 1,8:12aDec 1,7:22 a.m.,no SDC covers this column,8:52aDec 1
+flights,act_dep_time,8:32aDec 1,8:56 a.m.,False,0,,8:12aDec 1,8:12aDec 1,7:22 a.m.,no SDC covers this column,8:12aDec 1
 flights,act_dep_time,7:28aDec 1,8:04 a.m.,False,0,,7:08aDec 1,7:08aDec 1,7:22 a.m.,no SDC covers this column,7:08aDec 1
 flights,act_dep_time,11:20aDec 1,11:40 a.m.,False,0,,10:20aDec 1,11:30aDec 1,7:22 a.m.,no SDC covers this column,10:20aDec 1
-flights,act_dep_time,11:33aDec 1,11:52 a.m.,False,0,,11:37aDec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,11:37aDec 1
+flights,act_dep_time,11:33aDec 1,11:52 a.m.,False,0,,11:30aDec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,11:30aDec 1
 flights,act_dep_time,7:22aDec 1,7:39 a.m.,False,0,,7:02aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:02aDec 1
 flights,act_dep_time,11:43aDec 1,11:55 a.m.,False,0,,11:33aDec 1,11:47aDec 1,7:22 a.m.,no SDC covers this column,11:33aDec 1
 flights,act_dep_time,10:35aDec 1,10:54 a.m.,False,0,,10:35apec 1,11:37aDec 1,7:22 a.m.,no SDC covers this column,10:35apec 1
 flights,act_dep_time,6:41aDec 1,6:57 a.m.,False,0,,6:40aDec 1,6:40aDec 1,7:22 a.m.,no SDC covers this column,6:40aDec 1
-flights,act_dep_time,5:56aDec 1,6:10 a.m.,False,0,,5:59aDec 1,5:58aDec 1,7:22 a.m.,no SDC covers this column,5:59aDec 1
+flights,act_dep_time,5:56aDec 1,6:10 a.m.,False,0,,5:58aDec 1,5:58aDec 1,7:22 a.m.,no SDC covers this column,5:58aDec 1
 flights,act_dep_time,7:14aDec 1,7:39 a.m.,False,0,,7:04aDec 1,7:04aDec 1,7:22 a.m.,no SDC covers this column,7:04aDec 1
-flights,act_dep_time,7:05aDec 1,7:31 a.m.,False,0,,7:04aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:04aDec 1
+flights,act_dep_time,7:05aDec 1,7:31 a.m.,False,0,,7:02aDec 1,7:02aDec 1,7:22 a.m.,no SDC covers this column,7:02aDec 1
 flights,act_dep_time,,8:29 a.m.,False,0,,,12:30,7:22 a.m.,no SDC covers this column,
 flights,act_dep_time,,8:51 a.m.,False,0,,,12:30,7:22 a.m.,no SDC covers this column,
 flights,act_dep_time,,7:30 a.m.,False,0,,,12:30,7:22 a.m.,no SDC covers this column,
@@ -654,7 +654,7 @@ flights,sched_arr_time,6:55 a.m.  Fri 02-Dec-2011,6:55 a.m.,False,0,,5:50 a.m.  
 flights,sched_arr_time,12:21 a.m.  Fri 02-Dec-2011,12:21 a.m.,False,0,,12:29 a.m.  Fri 02-Dec-2011,12:29 a.m.  Fri 02-Dec-2011,2:35 p.m.,no SDC covers this column,12:29 a.m.  Fri 02-Dec-2011
 flights,sched_arr_time,5:50 a.m.  Fri 02-Dec-2011,5:50 a.m.,False,0,,6:55 a.m.  Fri 02-Dec-2011,6:55 a.m.  Fri 02-Dec-2011,2:35 p.m.,no SDC covers this column,6:55 a.m.  Fri 02-Dec-2011
 flights,sched_arr_time,12:29 a.m.  Fri 02-Dec-2011,12:29 a.m.,False,0,,12:21 a.m.  Fri 02-Dec-2011,12:21 a.m.  Fri 02-Dec-2011,2:35 p.m.,no SDC covers this column,12:21 a.m.  Fri 02-Dec-2011
-flights,sched_arr_time,12:15 a.m.  Fri 02-Dec-2011,12:15 a.m.,False,0,,12:29 a.m.  Fri 02-Dec-2011,12:21 a.m.  Fri 02-Dec-2011,2:35 p.m.,no SDC covers this column,12:29 a.m.  Fri 02-Dec-2011
+flights,sched_arr_time,12:15 a.m.  Fri 02-Dec-2011,12:15 a.m.,False,0,,12:21 a.m.  Fri 02-Dec-2011,12:21 a.m.  Fri 02-Dec-2011,2:35 p.m.,no SDC covers this column,12:21 a.m.  Fri 02-Dec-2011
 flights,sched_arr_time,9:30 a.m.,9:40 a.m.,False,0,,,9:40 a.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,6:50 a.m.,7:30 a.m.,False,0,,,6:40 a.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,9:00 a.m.,9:35 a.m.,False,0,,,9:40 a.m.,2:35 p.m.,no SDC covers this column,
@@ -691,8 +691,8 @@ flights,sched_arr_time,Not Available,9:43 a.m.,False,0,,,9:40 a.m.,2:35 p.m.,no 
 flights,sched_arr_time,Not Available,8:27 a.m.,False,0,,,9:40 a.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,Not Available,1:39 p.m.,False,0,,,9:40 a.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,9:40aDec 1,9:40 a.m.,False,0,,6:40aDec 1,9:20aDec 1,2:35 p.m.,no SDC covers this column,6:40aDec 1
-flights,sched_arr_time,9:25aDec 1,9:25 a.m.,False,0,,9:35aDec 1,9:55aDec 1,2:35 p.m.,no SDC covers this column,9:35aDec 1
-flights,sched_arr_time,11:55aDec 1,11:55 a.m.,False,0,,11:50aDec 1,11:35aDec 1,2:35 p.m.,no SDC covers this column,11:50aDec 1
+flights,sched_arr_time,9:25aDec 1,9:25 a.m.,False,0,,9:20aDec 1,9:55aDec 1,2:35 p.m.,no SDC covers this column,9:20aDec 1
+flights,sched_arr_time,11:55aDec 1,11:55 a.m.,False,0,,11:05aDec 1,11:35aDec 1,2:35 p.m.,no SDC covers this column,11:05aDec 1
 flights,sched_arr_time,9:54aDec 1,9:54 a.m.,False,0,,9:55aDec 1,9:55aDec 1,2:35 p.m.,no SDC covers this column,9:55aDec 1
 flights,sched_arr_time,11:19aDec 1,11:19 a.m.,False,0,,11:10aDec 1,11:10aDec 1,2:35 p.m.,no SDC covers this column,11:10aDec 1
 flights,sched_arr_time,6:55aDec 2,6:55 a.m.,False,0,,6:55apec 2,9:55aDec 1,2:35 p.m.,no SDC covers this column,6:55apec 2
@@ -710,26 +710,26 @@ flights,sched_arr_time,10:48 p.m.,8:56 p.m.,False,0,,,10:30 p.m.,2:35 p.m.,no SD
 flights,sched_arr_time,10:35aDec 1,10:35 a.m.,False,0,,10:31aDec 1,11:35aDec 1,2:35 p.m.,no SDC covers this column,10:31aDec 1
 flights,sched_arr_time,12:21aDec 2,12:21 a.m.,False,0,,12:29aDec 2,12:29aDec 2,2:35 p.m.,no SDC covers this column,12:29aDec 2
 flights,sched_arr_time,7:30aDec 1,7:30 a.m.,False,0,,7:30apec 1,9:40aDec 1,2:35 p.m.,no SDC covers this column,7:30apec 1
-flights,sched_arr_time,9:35aDec 1,9:35 a.m.,False,0,,9:25aDec 1,9:25aDec 1,2:35 p.m.,no SDC covers this column,9:25aDec 1
+flights,sched_arr_time,9:35aDec 1,9:35 a.m.,False,0,,5:35aDec 1,9:25aDec 1,2:35 p.m.,no SDC covers this column,5:35aDec 1
 flights,sched_arr_time,10:31aDec 1,10:31 a.m.,False,0,,10:34aDec 1,10:35aDec 1,2:35 p.m.,no SDC covers this column,10:34aDec 1
 flights,sched_arr_time,5:50aDec 2,5:50 a.m.,False,0,,5:50apec 2,6:55aDec 2,2:35 p.m.,no SDC covers this column,5:50apec 2
 flights,sched_arr_time,12:29aDec 2,12:29 a.m.,False,0,,12:21aDec 2,12:21aDec 2,2:35 p.m.,no SDC covers this column,12:21aDec 2
 flights,sched_arr_time,12:15aDec 2,12:15 a.m.,False,0,,12:15apec 2,12:21aDec 2,2:35 p.m.,no SDC covers this column,12:15apec 2
 flights,sched_arr_time,10:34aDec 1,10:34 a.m.,False,0,,10:31aDec 1,10:54aDec 1,2:35 p.m.,no SDC covers this column,10:31aDec 1
-flights,sched_arr_time,11:50aDec 1,11:50 a.m.,False,0,,11:10aDec 1,11:55aDec 1,2:35 p.m.,no SDC covers this column,11:10aDec 1
+flights,sched_arr_time,11:50aDec 1,11:50 a.m.,False,0,,11:05aDec 1,11:55aDec 1,2:35 p.m.,no SDC covers this column,11:05aDec 1
 flights,sched_arr_time,9:43aDec 1,9:43 a.m.,False,0,,9:40aDec 1,9:40aDec 1,2:35 p.m.,no SDC covers this column,9:40aDec 1
 flights,sched_arr_time,5:11aDec 2,5:11 a.m.,False,0,,5:11apec 2,9:21aDec 2,2:35 p.m.,no SDC covers this column,5:11apec 2
 flights,sched_arr_time,8:27aDec 1,8:27 a.m.,False,0,,8:27apec 1,9:25aDec 1,2:35 p.m.,no SDC covers this column,8:27apec 1
 flights,sched_arr_time,9:18 p.m.,9:20 p.m.,False,0,,,9:10 p.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,12:05 p.m.,11:45 a.m.,False,0,,,12:35 p.m.,2:35 p.m.,no SDC covers this column,
-flights,sched_arr_time,11:05aDec 1,11:05 a.m.,False,0,,11:50aDec 1,11:55aDec 1,2:35 p.m.,no SDC covers this column,11:50aDec 1
-flights,sched_arr_time,11:53aDec 1,11:53 a.m.,False,0,,11:50aDec 1,11:55aDec 1,2:35 p.m.,no SDC covers this column,11:50aDec 1
-flights,sched_arr_time,10:40aDec 1,10:40 a.m.,False,0,,10:45aDec 1,10:20aDec 1,2:35 p.m.,no SDC covers this column,10:45aDec 1
+flights,sched_arr_time,11:05aDec 1,11:05 a.m.,False,0,,11:35aDec 1,11:55aDec 1,2:35 p.m.,no SDC covers this column,11:35aDec 1
+flights,sched_arr_time,11:53aDec 1,11:53 a.m.,False,0,,11:35aDec 1,11:55aDec 1,2:35 p.m.,no SDC covers this column,11:35aDec 1
+flights,sched_arr_time,10:40aDec 1,10:40 a.m.,False,0,,10:20aDec 1,10:20aDec 1,2:35 p.m.,no SDC covers this column,10:20aDec 1
 flights,sched_arr_time,8:00aDec 1,8:00 a.m.,False,0,,8:00apec 1,9:40aDec 1,2:35 p.m.,no SDC covers this column,8:00apec 1
-flights,sched_arr_time,11:10aDec 1,11:10 a.m.,False,0,,11:50aDec 1,11:19aDec 1,2:35 p.m.,no SDC covers this column,11:50aDec 1
+flights,sched_arr_time,11:10aDec 1,11:10 a.m.,False,0,,11:19aDec 1,11:19aDec 1,2:35 p.m.,no SDC covers this column,11:19aDec 1
 flights,sched_arr_time,7:45aDec 1,7:45 a.m.,False,0,,7:45apec 1,9:40aDec 1,2:35 p.m.,no SDC covers this column,7:45apec 1
 flights,sched_arr_time,6:40aDec 1,6:40 a.m.,False,0,,9:40aDec 1,9:40aDec 1,2:35 p.m.,no SDC covers this column,9:40aDec 1
-flights,sched_arr_time,10:45aDec 1,10:45 a.m.,False,0,,10:54aDec 1,10:54aDec 1,2:35 p.m.,no SDC covers this column,10:54aDec 1
+flights,sched_arr_time,10:45aDec 1,10:45 a.m.,False,0,,10:35aDec 1,10:54aDec 1,2:35 p.m.,no SDC covers this column,10:35aDec 1
 flights,sched_arr_time,11/30 9:45 p.m.,9:45 p.m.,False,0,,,11/30 7:35 p.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,11/30 7:35 p.m.,7:35 p.m.,False,0,,,11/30 7:53 p.m.,2:35 p.m.,no SDC covers this column,
 flights,sched_arr_time,11/30 9:10 p.m.,9:10 p.m.,False,0,,,11/30 9:45 p.m.,2:35 p.m.,no SDC covers this column,
@@ -1121,7 +1121,7 @@ flights,act_arr_time,11:32aDec 1,11:32 a.m.,False,0,,11:12aDec 1,11:12aDec 1,7:1
 flights,act_arr_time,9:05aDec 1,9:05 a.m.,False,0,,9:45aDec 1,9:45aDec 1,7:10 p.m.,no SDC covers this column,9:45aDec 1
 flights,act_arr_time,10:27aDec 1,10:27 a.m.,False,0,,10:47aDec 1,10:47aDec 1,7:10 p.m.,no SDC covers this column,10:47aDec 1
 flights,act_arr_time,10:56aDec 1,10:56 a.m.,False,0,,10:16aDec 1,11:56aDec 1,7:10 p.m.,no SDC covers this column,10:16aDec 1
-flights,act_arr_time,11:56aDec 1,11:56 a.m.,False,0,,11:06aDec 1,11:58aDec 1,7:10 p.m.,no SDC covers this column,11:06aDec 1
+flights,act_arr_time,11:56aDec 1,11:56 a.m.,False,0,,10:56aDec 1,11:58aDec 1,7:10 p.m.,no SDC covers this column,10:56aDec 1
 flights,act_arr_time,10:36aDec 1,10:36 a.m.,False,0,,10:16aDec 1,10:56aDec 1,7:10 p.m.,no SDC covers this column,10:16aDec 1
 flights,act_arr_time,7:51aDec 1,7:51 a.m.,False,0,,7:51apec 1,7:17aDec 1,7:10 p.m.,no SDC covers this column,7:51apec 1
 flights,act_arr_time,9:31aDec 1,9:31 a.m.,False,0,,9:32aDec 1,9:32aDec 1,7:10 p.m.,no SDC covers this column,9:32aDec 1
@@ -1130,7 +1130,7 @@ flights,act_arr_time,10:04aDec 1,10:04 a.m.,False,0,,10:04apec 1,10:27aDec 1,7:1
 flights,act_arr_time,11:44aDec 1,11:44 a.m.,False,0,,11:44apec 1,11:58aDec 1,7:10 p.m.,no SDC covers this column,11:44apec 1
 flights,act_arr_time,8:45aDec 1,8:45 a.m.,False,0,,9:45aDec 1,9:45aDec 1,7:10 p.m.,no SDC covers this column,9:45aDec 1
 flights,act_arr_time,8:02aDec 1,8:02 a.m.,False,0,,8:06aDec 1,8:06aDec 1,7:10 p.m.,no SDC covers this column,8:06aDec 1
-flights,act_arr_time,11:06aDec 1,11:06 a.m.,False,0,,11:56aDec 1,11:56aDec 1,7:10 p.m.,no SDC covers this column,11:56aDec 1
+flights,act_arr_time,11:06aDec 1,11:06 a.m.,False,0,,11:01aDec 1,11:56aDec 1,7:10 p.m.,no SDC covers this column,11:01aDec 1
 flights,act_arr_time,11:01aDec 1,11:01 a.m.,False,0,,11:06aDec 1,11:06aDec 1,7:10 p.m.,no SDC covers this column,11:06aDec 1
 flights,act_arr_time,10:16aDec 1,10:16 a.m.,False,0,,10:36aDec 1,10:56aDec 1,7:10 p.m.,no SDC covers this column,10:36aDec 1
 flights,act_arr_time,8:06aDec 1,8:06 a.m.,False,0,,8:02aDec 1,8:02aDec 1,7:10 p.m.,no SDC covers this column,8:02aDec 1
@@ -1354,7 +1354,7 @@ hospital,measure_code,pn-xb,pn-3b,False,0,,,pn-3b,hf-3,no SDC covers this column
 hospital,measure_code,hx-1,hf-1,False,0,,,hf-1,hf-3,no SDC covers this column,
 hospital,measure_code,scipxinfx1,scip-inf-1,False,0,,scip-inf-1,scip-inf-1,hf-3,no SDC covers this column,scip-inf-1
 hospital,measure_code,sxip-vte-1,scip-vte-1,False,0,,scip-vte-1,scip-vte-1,hf-3,no SDC covers this column,scip-vte-1
-hospital,measure_code,ami-x,ami-5,False,0,,ami-5,ami-1,hf-3,no SDC covers this column,ami-5
+hospital,measure_code,ami-x,ami-5,False,0,,ami-1,ami-1,hf-3,no SDC covers this column,ami-1
 hospital,measure_code,px-5c,pn-5c,False,0,,,pn-5c,hf-3,no SDC covers this column,
 hospital,measure_code,scip-vtx-1,scip-vte-1,False,0,,scip-vte-1,scip-vte-1,hf-3,no SDC covers this column,scip-vte-1
 hospital,measure_code,xf-1,hf-1,False,0,,,hf-1,hf-3,no SDC covers this column,
@@ -1409,7 +1409,7 @@ hospital,state_average,al_amx-1,al_ami-1,False,0,,al_ami-1,al_ami-1,al_hf-3,no S
 hospital,state_average,al_scix-vte-2,al_scip-vte-2,False,0,,al_scip-vte-2,al_scip-vte-2,al_hf-3,no SDC covers this column,al_scip-vte-2
 hospital,state_average,al_sxip-inf-2,al_scip-inf-2,False,0,,al_scip-inf-2,al_scip-inf-2,al_hf-3,no SDC covers this column,al_scip-inf-2
 hospital,state_average,ax_ami-1,al_ami-1,False,0,,al_ami-1,al_ami-1,al_hf-3,no SDC covers this column,al_ami-1
-hospital,state_average,xl_xmi-5,al_ami-5,False,0,,xl_xmi-2,xl_xmi-2,al_hf-3,no SDC covers this column,xl_xmi-2
+hospital,state_average,xl_xmi-5,al_ami-5,False,0,,xl_xmi-1,xl_xmi-2,al_hf-3,no SDC covers this column,xl_xmi-1
 hospital,state_average,al_axi-1,al_ami-1,False,0,,al_ami-1,al_ami-1,al_hf-3,no SDC covers this column,al_ami-1
 hospital,state_average,al_pnx2,al_pn-2,False,0,,al_pn-2,al_pn-2,al_hf-3,no SDC covers this column,al_pn-2
 hospital,state_average,al_scipxvtex2,al_scip-vte-2,False,0,,al_scipxvtex1,al_scipxvtex1,al_hf-3,no SDC covers this column,al_scipxvtex1

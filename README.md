@@ -30,8 +30,8 @@ Repair is measured with the true error positions given, so it is evaluated on it
 | Method | Repairs | Correct | Wrong | Precision | Recall |
 |---|---|---|---|---|---|
 | SDC-guided repair | 29 | 27 | 2 | 0.93 | 0.02 |
-| Hybrid | 457 | 232 | 225 | 0.51 | 0.15 |
-| Dictionary only | 458 | 235 | 223 | 0.51 | 0.15 |
+| Hybrid | 457 | 231 | 226 | 0.51 | 0.15 |
+| Dictionary only | 458 | 234 | 224 | 0.51 | 0.15 |
 | Nearest value in column | 1,531 | 323 | 1,208 | 0.21 | 0.21 |
 | Most frequent value | 1,477 | 54 | 1,423 | 0.04 | 0.04 |
 

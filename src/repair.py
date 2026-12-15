@@ -144,7 +144,8 @@ class DomainCheck:
 def rank(cands, vocab, checks=()):
     """Fewest edits first; among equally close candidates, the one closest to the
     SDC domain (mean distance relative to each rule's outer radius); then values
-    already in the column; then frequent words."""
+    already in the column; then frequent words; then alphabetical, so that ties
+    are broken the same way on every run."""
     def domain_distance(value):
         ds = [c.distance(value) / c.post[1] for c in checks if c.kind in ("embed", "sbert")]
         return sum(ds) / len(ds) if ds else 0.0
@@ -152,7 +153,7 @@ def rank(cands, vocab, checks=()):
     def key(c):
         value, dist, source = c
         freq = sum(vocab.rank.get(t, len(vocab.words)) for t in TOKEN_RE.findall(value))
-        return (dist, round(domain_distance(value), 3), 0 if source == "column" else 1, freq)
+        return (dist, round(domain_distance(value), 3), 0 if source == "column" else 1, freq, value)
     return sorted(set(cands), key=key)
 
 

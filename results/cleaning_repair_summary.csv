@@ -1,7 +1,7 @@
 method,errors,repairs_made,correct,wrong,precision,recall,f1,dataset
 sdc_repair,1531,29,27,2,0.931,0.018,0.035,all
-hybrid,1531,457,232,225,0.508,0.152,0.233,all
-dictionary,1531,458,235,223,0.513,0.153,0.236,all
+hybrid,1531,457,231,226,0.505,0.151,0.232,all
+dictionary,1531,458,234,224,0.511,0.153,0.235,all
 nearest_in_column,1531,1531,323,1208,0.211,0.211,0.211,all
 most_frequent,1531,1477,54,1423,0.037,0.035,0.036,all
 sdc_repair,35,0,0,0,0.0,0.0,0.0,beers
@@ -15,8 +15,8 @@ dictionary,1128,212,0,212,0.0,0.0,0.0,flights
 nearest_in_column,1128,1128,58,1070,0.051,0.051,0.051,flights
 most_frequent,1128,1124,14,1110,0.012,0.012,0.012,flights
 sdc_repair,268,29,27,2,0.931,0.101,0.182,hospital
-hybrid,268,245,232,13,0.947,0.866,0.904,hospital
-dictionary,268,245,234,11,0.955,0.873,0.912,hospital
+hybrid,268,245,231,14,0.943,0.862,0.901,hospital
+dictionary,268,245,233,12,0.951,0.869,0.908,hospital
 nearest_in_column,268,268,259,9,0.966,0.966,0.966,hospital
 most_frequent,268,268,37,231,0.138,0.138,0.138,hospital
 sdc_repair,100,0,0,0,0.0,0.0,0.0,tax
