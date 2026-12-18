@@ -68,7 +68,7 @@ part of the repository.
 Tested on macOS (Apple Silicon) and Linux; on Windows, use WSL. Needs Python 3.10
 (on macOS: `brew install python@3.10`), git, curl, unzip and about 5 GB of free disk space.
 
-### 1. Setup (once, about 20–30 minutes)
+### 1. Setup (once)
 
 ```bash
 git clone https://github.com/razoanahmed/autotest-repair.git
@@ -79,7 +79,7 @@ cd autotest-repair
 This downloads the authors' code (pinned commit) and about 2 GB of models, and
 creates the Python environment in `.venv/`. It ends with `Setup finished.`
 
-### 2. Check that Auto-Test runs (about a minute)
+### 2. Check that Auto-Test runs
 
 ```bash
 .venv/bin/python src/run_detection.py \
@@ -91,7 +91,7 @@ Expected: `Rules in file: 505; applied here: 470`, then two flagged values,
 `new facility` (confidence 0.9912) and `febuary` (0.9876), the same as the
 authors' published output.
 
-### 3. Reproduce the repair results (under a minute each)
+### 3. Reproduce the repair results
 
 ```bash
 .venv/bin/python src/evaluate_repair.py      # 89 benchmark errors
