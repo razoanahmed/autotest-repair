@@ -65,20 +65,52 @@ part of the repository.
 
 ## How to run
 
-Needs Python 3.10 (on macOS: `brew install python@3.10`), git, curl and unzip.
+Tested on macOS (Apple Silicon) and Linux; on Windows, use WSL. Needs Python 3.10
+(on macOS: `brew install python@3.10`), git, curl, unzip and about 5 GB of free disk space.
+
+### 1. Setup (once, about 20–30 minutes)
 
 ```bash
-./setup.sh                                   # once; downloads about 2 GB
+git clone https://github.com/razoanahmed/autotest-repair.git
+cd autotest-repair
+./setup.sh
+```
+
+This downloads the authors' code (pinned commit) and about 2 GB of models, and
+creates the Python environment in `.venv/`. It ends with `Setup finished.`
+
+### 2. Check that Auto-Test runs (about a minute)
+
+```bash
 .venv/bin/python src/run_detection.py \
     autotest_original/code/AutoTest/unit_test/example.csv \
     autotest_original/code/AutoTest/results/SDC/rt_train_selected_sdc.csv
-.venv/bin/python src/detect_benchmarks.py dirty   # detection on the 87 dirty benchmark columns
-.venv/bin/python src/evaluate_repair.py           # results/repair_summary.csv
-.venv/bin/python src/evaluate_cleaning.py         # results/cleaning_repair_summary.csv
 ```
 
-Detection results are already in `results/`, so the two evaluation scripts can be
-run directly after `setup.sh`.
+Expected: `Rules in file: 505; applied here: 470`, then two flagged values,
+`new facility` (confidence 0.9912) and `febuary` (0.9876), the same as the
+authors' published output.
+
+### 3. Reproduce the repair results (under a minute each)
+
+```bash
+.venv/bin/python src/evaluate_repair.py      # 89 benchmark errors
+.venv/bin/python src/evaluate_cleaning.py    # 1,531 errors in the cleaning datasets
+```
+
+Each prints a results table and writes `results/repair_summary.csv` or
+`results/cleaning_repair_summary.csv`, with one row per error in the matching
+`*_per_error.csv` file. The numbers should match the tables above. To confirm
+the rerun matches the saved files exactly, run `git status --short results/`;
+it prints nothing when they match.
+
+### 4. Optional: rerun detection from scratch
+
+The evaluations reuse Auto-Test's detection results saved in `results/detections/`
+and `results/cleaning_detections_v2/`. To recompute them, delete those two folders,
+run `.venv/bin/python src/detect_benchmarks.py dirty`, then the two evaluation
+scripts (the cleaning one recomputes its own detections). This takes a long time,
+because Doduo scores every value.
 
 ## Notes
 
